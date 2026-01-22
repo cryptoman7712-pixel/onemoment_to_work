@@ -1,0 +1,9 @@
+User-agent: *
+# Запрещаем только системную папку хостинга (стандартная практика)
+Disallow: /cgi-bin/
+
+# Разрешаем всё остальное (пустой Disallow означает "разрешено всё")
+Disallow:
+
+# Ссылка на карту сайта
+Sitemap: https://onemoment.org/sitemap.xml

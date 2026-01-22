@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Онлайн калькулятор печати | One Moment</title>
+    <meta name="description" content="Рассчитайте стоимость печати визиток онлайн. Цифровая печать с ламинацией. Типография One Moment в Долгопрудном.">
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #fff 0%, #a78bfa 50%, #f472b6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-gradient {
+            background: radial-gradient(ellipse at 50% 0%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 50%, rgba(244, 114, 182, 0.1) 0%, transparent 40%);
+        }
+
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(139, 92, 246, 0.25);
+        }
+
+        /* Скрываем стрелки у input[type=number] */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+
+        /* Анимация цены */
+        .price-glow {
+            transition: all 325ms ease-out;
+        }
+
+        .price-highlight {
+            text-shadow: 0 0 20px rgba(139, 92, 246, 0.8), 0 0 40px rgba(139, 92, 246, 0.4);
+            transform: scale(1.05);
+        }
+    </style>
+
+    <script>
+        // Текущая выбранная категория
+        let currentCategory = null;
+
+        // Переменные для хранения предыдущих значений
+        let previousTotal = 880;
+        let previousPerUnit = 8.8;
+        let isAnimating = false;
+
+        // Показать экран выбора категории
+        function showCategorySelection() {
+            document.getElementById('categorySelection').classList.remove('hidden');
+            document.getElementById('calculatorContent').classList.add('hidden');
+            document.getElementById('backButton').classList.add('hidden');
+            document.getElementById('categoryTitle').textContent = 'Калькулятор печати';
+            document.getElementById('categorySubtitle').textContent = 'Выберите тип продукции для расчёта стоимости';
+        }
+
+        // Выбрать категорию и открыть калькулятор
+        function selectCategory(category) {
+            currentCategory = category;
+            document.getElementById('categorySelection').classList.add('hidden');
+            document.getElementById('calculatorContent').classList.remove('hidden');
+            document.getElementById('backButton').classList.remove('hidden');
+
+            // Обновляем заголовок
+            const categoryNames = {
+                'cards': 'Визитки',
+                'flyers': 'Флаеры / Плакаты',
+                'stickers': 'Стикеры / Стикерпаки',
+                'wide': 'Широкоформатная печать',
+                'gims': 'Номера ГИМС',
+                'notebooks': 'Блокноты',
+                'brochures': 'Брошюры',
+                'calendars': 'Календари',
+                'certificates': 'Сертификаты / Дипломы',
+                'postcards': 'Открытки',
+                'badges': 'Бирки / Бейджи',
+                'hangers': 'Хенгеры'
+            };
+
+            const categoryDescriptions = {
+                'cards': 'Рассчитайте стоимость визиток с точностью до копейки',
+                'flyers': 'Рассчитайте стоимость флаеров и плакатов',
+                'stickers': 'Рассчитайте стоимость стикеров и стикерпаков',
+                'wide': 'Рассчитайте стоимость широкоформатной печати',
+                'gims': 'Рассчитайте стоимость номеров ГИМС',
+                'notebooks': 'Рассчитайте стоимость блокнотов',
+                'brochures': 'Рассчитайте стоимость брошюр',
+                'calendars': 'Рассчитайте стоимость календарей',
+                'certificates': 'Рассчитайте стоимость сертификатов и дипломов',
+                'postcards': 'Рассчитайте стоимость открыток',
+                'badges': 'Рассчитайте стоимость бирок и бейджей',
+                'hangers': 'Рассчитайте стоимость хенгеров'
+            };
+
+            document.getElementById('categoryTitle').textContent = categoryNames[category];
+            document.getElementById('categorySubtitle').textContent = categoryDescriptions[category];
+
+            // Показываем соответствующий блок параметров
+            document.querySelectorAll('.category-params').forEach(el => el.classList.add('hidden'));
+            const paramsBlock = document.getElementById(category + '-params');
+            if (paramsBlock) {
+                paramsBlock.classList.remove('hidden');
+            }
+
+            // Пересчитываем цену (только для визиток пока)
+            if (category === 'cards') {
+                calculatePrice();
+            }
+        }
+
+        // Easing функция (ease-out)
+        function easeOutCubic(t) {
+            return 1 - Math.pow(1 - t, 3);
+        }
+
+        // Анимация изменения цены
+        function animateValue(element, start, end, duration, decimals = 0) {
+            const startTime = performance.now();
+
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const easedProgress = easeOutCubic(progress);
+
+                const current = start + (end - start) * easedProgress;
+
+                if (decimals > 0) {
+                    element.textContent = current.toFixed(decimals);
+                } else {
+                    element.textContent = Math.round(current).toLocaleString('ru-RU');
+                }
+
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                } else {
+                    // Убираем подсветку после завершения анимации
+                    element.classList.remove('price-highlight');
+                }
+            }
+
+            // Добавляем подсветку в начале анимации
+            element.classList.add('price-highlight');
+            requestAnimationFrame(update);
+        }
+
+        // Функция расчета цены
+        function calculatePrice() {
+            const quantity = parseInt(document.getElementById('quantity').value) || 0;
+            const sides = document.querySelector('input[name="sides"]:checked')?.value || 'one';
+            const lamination = document.getElementById('lamination').value;
+            const urgency = document.querySelector('input[name="urgency"]:checked')?.value || 'standard';
+
+            if (quantity < 1 || quantity > 999999) {
+                document.getElementById('totalPrice').textContent = '0';
+                document.getElementById('pricePerUnit').textContent = '0';
+                return;
+            }
+
+            // Базовые цены за печать
+            let printPrice = 0;
+
+            if (quantity <= 100) {
+                // Фиксированная цена до 100 шт
+                printPrice = sides === 'one' ? 880 : 1200;
+            } else if (quantity < 1000) {
+                // Плавное снижение от 100 до 1000 шт
+                const basePrice100 = sides === 'one' ? 880 : 1200;
+                const basePrice1000 = sides === 'one' ? 4380 : 6380;
+                const pricePerUnit100 = sides === 'one' ? 8.8 : 12;
+                const pricePerUnit1000 = sides === 'one' ? 4.38 : 6.38;
+
+                // Интерполяция цены за единицу
+                const progress = (quantity - 100) / (1000 - 100);
+                const pricePerUnit = pricePerUnit100 - (pricePerUnit100 - pricePerUnit1000) * progress;
+
+                printPrice = pricePerUnit * quantity;
+            } else {
+                // От 1000 шт - фиксированная цена за единицу
+                const pricePerUnit = sides === 'one' ? 4.38 : 6.38;
+                printPrice = pricePerUnit * quantity;
+            }
+
+            // Ламинация
+            let laminationPrice = 0;
+            if (lamination !== 'none') {
+                if (quantity <= 100) {
+                    if (lamination === 'gloss75' || lamination === 'matte75') {
+                        laminationPrice = 645;
+                    } else if (lamination === 'gloss25' || lamination === 'matte25') {
+                        laminationPrice = 350;
+                    } else if (lamination === 'softtouch') {
+                        laminationPrice = 420;
+                    }
+                } else if (quantity < 1000) {
+                    let basePrice100, basePrice1000;
+                    if (lamination === 'gloss75' || lamination === 'matte75') {
+                        basePrice100 = 645;
+                        basePrice1000 = 4530;
+                    } else if (lamination === 'gloss25' || lamination === 'matte25') {
+                        basePrice100 = 350;
+                        basePrice1000 = 1750;
+                    } else if (lamination === 'softtouch') {
+                        basePrice100 = 420;
+                        basePrice1000 = 2640;
+                    }
+
+                    const progress = (quantity - 100) / (1000 - 100);
+                    const pricePerUnit100 = basePrice100 / 100;
+                    const pricePerUnit1000 = basePrice1000 / 1000;
+                    const pricePerUnit = pricePerUnit100 - (pricePerUnit100 - pricePerUnit1000) * progress;
+
+                    laminationPrice = pricePerUnit * quantity;
+                } else {
+                    let pricePerUnit;
+                    if (lamination === 'gloss75' || lamination === 'matte75') {
+                        pricePerUnit = 4.53;
+                    } else if (lamination === 'gloss25' || lamination === 'matte25') {
+                        pricePerUnit = 1.75;
+                    } else if (lamination === 'softtouch') {
+                        pricePerUnit = 2.64;
+                    }
+                    laminationPrice = pricePerUnit * quantity;
+                }
+            }
+
+            // Итоговая цена без срочности
+            let totalPrice = printPrice + laminationPrice;
+
+            // Применяем коэффициент срочности
+            let urgencyCoef = 1;
+            if (urgency === 'urgent') urgencyCoef = 1.5;
+            if (urgency === 'lightning') urgencyCoef = 2;
+
+            totalPrice = totalPrice * urgencyCoef;
+
+            // Цена за единицу
+            const pricePerUnit = totalPrice / quantity;
+
+            // Анимация изменения цен
+            const totalElement = document.getElementById('totalPrice');
+            const perUnitElement = document.getElementById('pricePerUnit');
+
+            // Анимируем только если значения изменились
+            if (Math.round(totalPrice) !== Math.round(previousTotal)) {
+                animateValue(totalElement, previousTotal, totalPrice, 325, 0);
+                previousTotal = totalPrice;
+            }
+
+            if (pricePerUnit.toFixed(2) !== previousPerUnit.toFixed(2)) {
+                animateValue(perUnitElement, previousPerUnit, pricePerUnit, 325, 2);
+                previousPerUnit = pricePerUnit;
+            }
+        }
+
+        // Валидация количества
+        function validateQuantity(input) {
+            let value = parseInt(input.value);
+            if (isNaN(value) || value < 1) {
+                input.value = 1;
+            } else if (value > 999999) {
+                input.value = 999999;
+            }
+            calculatePrice();
+        }
+
+        // Функция для отправки данных в форму
+        function sendToForm() {
+            const quantity = document.getElementById('quantity').value;
+            const sides = document.querySelector('input[name="sides"]:checked').value;
+            const lamination = document.getElementById('lamination').value;
+            const urgency = document.querySelector('input[name="urgency"]:checked').value;
+
+            const totalPrice = document.getElementById('totalPrice').textContent;
+            const pricePerUnit = document.getElementById('pricePerUnit').textContent;
+
+            // Формируем описание
+            let sidesText = sides === 'one' ? 'Односторонняя печать' : 'Двусторонняя печать';
+
+            let laminationText = '';
+            if (lamination === 'none') laminationText = 'Без ламинации';
+            else if (lamination === 'gloss25') laminationText = 'Глянцевая ламинация 25 мкм';
+            else if (lamination === 'matte25') laminationText = 'Матовая ламинация 25 мкм';
+            else if (lamination === 'gloss75') laminationText = 'Глянцевая ламинация 75 мкм';
+            else if (lamination === 'matte75') laminationText = 'Матовая ламинация 75 мкм';
+            else if (lamination === 'softtouch') laminationText = 'Soft-touch ламинация';
+
+            let urgencyText = '';
+            if (urgency === 'standard') urgencyText = 'Стандарт (1-2 дня)';
+            else if (urgency === 'urgent') urgencyText = 'Срочный (2-4 часа)';
+            else if (urgency === 'lightning') urgencyText = 'Молния (15-60 мин)';
+
+            const description = `Печать визиток:\n- Количество: ${quantity} шт\n- ${sidesText}\n- Бумага: мелованная 300 г/м²\n- ${laminationText}\n- Срочность: ${urgencyText}\n\nИтого: ${totalPrice} ₽ (${pricePerUnit} ₽/шт)`;
+
+            // Сохраняем в localStorage
+            localStorage.setItem('orderDescription', description);
+            localStorage.setItem('orderPrice', totalPrice);
+            localStorage.setItem('orderUrgency', urgency);
+
+            console.log('Saved to localStorage:', description);
+            console.log('localStorage check:', localStorage.getItem('orderDescription'));
+
+            // Переходим на страницу с формой
+            window.location.href = 'index.html?openModal=true';
+        }
+
+        window.onload = function() {
+            // Проверяем URL параметр для категории
+            const urlParams = new URLSearchParams(window.location.search);
+            const category = urlParams.get('category');
+
+            if (category) {
+                selectCategory(category);
+            } else {
+                showCategorySelection();
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#0a0a0b] text-white overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0b]/80 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <a href="index.html">
+                    <img src="https://i.imgur.com/DQeVtYp.png" alt="One Moment" class="h-10 w-auto">
+                </a>
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-sm text-gray-400">
+                <a href="index.html#services" class="hover:text-white transition-colors">Услуги</a>
+                <a href="index.html#about" class="hover:text-white transition-colors">О нас</a>
+                <a href="index.html#pricing" class="hover:text-white transition-colors">Цены</a>
+                <a href="calculate.html" class="text-violet-400 font-semibold">Калькулятор</a>
+                <a href="index.html#contacts" class="hover:text-white transition-colors">Контакты</a>
+            </div>
+            <a href="https://t.me/OneMomentDolgoprudny" target="_blank" class="px-5 py-2.5 bg-white text-black rounded-full text-sm font-semibold hover:bg-violet-400 hover:text-white transition-all">
+                Написать
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-[40vh] hero-gradient relative flex items-center justify-center pt-32 pb-16">
+        <!-- Decorative elements -->
+        <div class="absolute top-32 left-10 w-72 h-72 bg-violet-500/20 rounded-full blur-[100px]"></div>
+        <div class="absolute bottom-16 right-10 w-96 h-96 bg-pink-500/20 rounded-full blur-[120px]"></div>
+
+        <div class="max-w-7xl mx-auto px-6 text-center relative z-10">
+            <h1 class="text-5xl md:text-6xl font-black leading-tight mb-6">
+                <span class="gradient-text" id="categoryTitle">Калькулятор печати</span>
+            </h1>
+            <p class="text-xl text-gray-400 max-w-2xl mx-auto" id="categorySubtitle">
+                Выберите тип продукции для расчёта стоимости
+            </p>
+            <button onclick="showCategorySelection()" id="backButton" class="hidden mt-6 px-6 py-3 bg-white/5 border border-white/10 rounded-full hover:bg-white/10 transition-all">
+                ← Выбрать другую категорию
+            </button>
+        </div>
+    </section>
+
+    <!-- Category Selection -->
+    <section id="categorySelection" class="py-16 relative hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Визитки -->
+                <div onclick="selectCategory('cards')" class="card-hover p-8 rounded-3xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 cursor-pointer group">
+                    <div class="w-14 h-14 rounded-2xl bg-violet-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Визитки</h3>
+                    <p class="text-sm text-gray-400">Односторонние и двусторонние с ламинацией</p>
+                </div>
+
+                <!-- Флаеры / Плакаты -->
+                <div onclick="selectCategory('flyers')" class="card-hover p-8 rounded-3xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 cursor-pointer group">
+                    <div class="w-14 h-14 rounded-2xl bg-violet-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Флаеры / Плакаты</h3>
+                    <p class="text-sm text-gray-400">Листовки разных форматов</p>
+                </div>
+
+                <!-- Стикеры -->
+                <div onclick="selectCategory('stickers')" class="card-hover p-8 rounded-3xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 cursor-pointer group">
+                    <div class="w-14 h-14 rounded-2xl bg-violet-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Стикеры / Стикерпаки</h3>
+                    <p class="text-sm text-gray-400">Наклейки на любой вкус</p>
+                </div>
+
+                <!-- Широкоформатная печать -->
+                <div onclick="selectCategory('wide')" class="card-hover p-8 rounded-3xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 cursor-pointer group">
+                    <div class="w-14 h-14 rounded-2xl bg-violet-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Широкоформатная печать</h3>
+                    <p class="text-sm text-gray-400">Баннеры, постеры, вывески</p>
+                </div>
+
+                <!-- Номера ГИМС -->
+                <div onclick="selectCategory('gims')" class="card-hover p-8 rounded-3xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 cursor-pointer group">
+                    <div class="w-14 h-14 rounded-2xl bg-violet-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Номера ГИМС</h3>
+                    <p class="text-sm text-gray-400">Регистрационные номера для лодок</p>
+                </div>
+
+                <!-- Блокноты -->
+                <div onclick="selectCategory('notebooks')" class="card-hover p-8 rounded-3xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 cursor-pointer group">
+                    <div class="w-14 h-14 rounded-2xl bg-violet-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Блокноты</h3>
+                    <p class="text-sm text-gray-400">С логотипом или без</p>
+                </div>
+
+                <!-- Брошюры -->
+                <div onclick="selectCategory('brochures')" class="card-hover p-8 rounded-3xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 cursor-pointer group">
+                    <div class="w-14 h-14 rounded-2xl bg-violet-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Брошюры</h3>
+                    <p class="text-sm text-gray-400">Многостраничные издания</p>
+                </div>
+
+                <!-- Календари -->
+                <div onclick="selectCategory('calendars')" class="card-hover p-8 rounded-3xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 cursor-pointer group">
+                    <div class="w-14 h-14 rounded-2xl bg-violet-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Календари</h3>
+                    <p class="text-sm text-gray-400">Настенные, настольные, карманные</p>
+                </div>
+
+                <!-- Сертификаты / Дипломы -->
+                <div onclick="selectCategory('certificates')" class="card-hover p-8 rounded-3xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 cursor-pointer group">
+                    <div class="w-14 h-14 rounded-2xl bg-violet-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Сертификаты / Дипломы</h3>
+                    <p class="text-sm text-gray-400">На премиальной бумаге</p>
+                </div>
+
+                <!-- Открытки -->
+                <div onclick="selectCategory('postcards')" class="card-hover p-8 rounded-3xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 cursor-pointer group">
+                    <div class="w-14 h-14 rounded-2xl bg-violet-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Открытки</h3>
+                    <p class="text-sm text-gray-400">Поздравительные и пригласительные</p>
+                </div>
+
+                <!-- Бирки / Бейджи -->
+                <div onclick="selectCategory('badges')" class="card-hover p-8 rounded-3xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 cursor-pointer group">
+                    <div class="w-14 h-14 rounded-2xl bg-violet-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Бирки / Бейджи</h3>
+                    <p class="text-sm text-gray-400">Для товаров и мероприятий</p>
+                </div>
+
+                <!-- Хенгеры -->
+                <div onclick="selectCategory('hangers')" class="card-hover p-8 rounded-3xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 cursor-pointer group">
+                    <div class="w-14 h-14 rounded-2xl bg-violet-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Хенгеры</h3>
+                    <p class="text-sm text-gray-400">Подвесные рекламные материалы</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section id="calculatorContent" class="py-16 relative hidden">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Левая колонка - Параметры -->
+                <div class="space-y-6">
+                    <!-- Параметры для визиток -->
+                    <div id="cards-params" class="category-params space-y-6 hidden">
+
+                    <!-- Тираж -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10">
+                        <label class="block text-sm font-semibold mb-3">Тираж <span class="text-red-400">*</span></label>
+                        <input
+                            type="number"
+                            id="quantity"
+                            min="1"
+                            max="999999"
+                            value="100"
+                            oninput="validateQuantity(this)"
+                            class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:border-violet-500 focus:outline-none transition-colors text-lg font-semibold"
+                        >
+                        <p class="text-xs text-gray-500 mt-2">От 1 до 999,999 шт</p>
+                    </div>
+
+                    <!-- Односторонние/Двусторонние -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10">
+                        <label class="block text-sm font-semibold mb-3">Печать <span class="text-red-400">*</span></label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="relative cursor-pointer">
+                                <input type="radio" name="sides" value="one" checked onchange="calculatePrice()" class="peer sr-only">
+                                <div class="p-4 rounded-xl bg-white/5 border-2 border-white/10 peer-checked:border-violet-500 peer-checked:bg-violet-500/10 hover:border-white/20 transition-all text-center">
+                                    <div class="font-semibold">Односторонняя</div>
+                                </div>
+                            </label>
+                            <label class="relative cursor-pointer">
+                                <input type="radio" name="sides" value="two" onchange="calculatePrice()" class="peer sr-only">
+                                <div class="p-4 rounded-xl bg-white/5 border-2 border-white/10 peer-checked:border-violet-500 peer-checked:bg-violet-500/10 hover:border-white/20 transition-all text-center">
+                                    <div class="font-semibold">Двусторонняя</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Бумага -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10">
+                        <label class="block text-sm font-semibold mb-3">Бумага <span class="text-red-400">*</span></label>
+                        <select class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:border-violet-500 focus:outline-none transition-colors">
+                            <option value="coated">Стандартная мелованная 300 г/м²</option>
+                        </select>
+                        <p class="text-xs text-violet-400 mt-2">Другие виды бумаги скоро добавим</p>
+                    </div>
+
+                    <!-- Ламинация -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10">
+                        <label class="block text-sm font-semibold mb-3">Ламинация</label>
+                        <select id="lamination" onchange="calculatePrice()" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:border-violet-500 focus:outline-none transition-colors">
+                            <option value="none">Без ламинации</option>
+                            <option value="gloss25">Глянцевая 25 мкм</option>
+                            <option value="matte25">Матовая 25 мкм</option>
+                            <option value="gloss75">Глянцевая 75 мкм</option>
+                            <option value="matte75">Матовая 75 мкм</option>
+                            <option value="softtouch">Soft-touch</option>
+                        </select>
+                    </div>
+
+                    <!-- Срочность -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10">
+                        <label class="block text-sm font-semibold mb-3">Срочность <span class="text-red-400">*</span></label>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <!-- Стандарт -->
+                            <label class="relative cursor-pointer">
+                                <input type="radio" name="urgency" value="standard" checked onchange="calculatePrice()" class="peer sr-only">
+                                <div class="p-3 rounded-xl bg-white/5 border-2 border-white/10 peer-checked:border-gray-500 peer-checked:bg-gray-500/10 hover:border-white/20 transition-all">
+                                    <div class="font-semibold text-sm text-center">Стандарт</div>
+                                    <div class="text-xs text-gray-400 text-center mt-1">×1</div>
+                                </div>
+                            </label>
+                            <!-- Срочно -->
+                            <label class="relative cursor-pointer">
+                                <input type="radio" name="urgency" value="urgent" onchange="calculatePrice()" class="peer sr-only">
+                                <div class="p-3 rounded-xl bg-white/5 border-2 border-white/10 peer-checked:border-violet-500 peer-checked:bg-violet-500/10 hover:border-white/20 transition-all">
+                                    <div class="font-semibold text-sm text-center">Срочно</div>
+                                    <div class="text-xs text-gray-400 text-center mt-1">×1.5</div>
+                                </div>
+                            </label>
+                            <!-- Молния -->
+                            <label class="relative cursor-pointer">
+                                <input type="radio" name="urgency" value="lightning" onchange="calculatePrice()" class="peer sr-only">
+                                <div class="p-3 rounded-xl bg-white/5 border-2 border-white/10 peer-checked:border-pink-500 peer-checked:bg-pink-500/10 hover:border-white/20 transition-all">
+                                    <div class="font-semibold text-sm text-center">Молния</div>
+                                    <div class="text-xs text-gray-400 text-center mt-1">×2</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    </div>
+                    <!-- Конец параметров визиток -->
+
+                    <!-- Заглушки для других категорий -->
+                    <div id="flyers-params" class="category-params hidden">
+                        <div class="p-8 rounded-2xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 text-center">
+                            <p class="text-gray-400">Параметры для флаеров и плакатов скоро будут добавлены</p>
+                        </div>
+                    </div>
+
+                    <div id="stickers-params" class="category-params hidden">
+                        <div class="p-8 rounded-2xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 text-center">
+                            <p class="text-gray-400">Параметры для стикеров скоро будут добавлены</p>
+                        </div>
+                    </div>
+
+                    <div id="wide-params" class="category-params hidden">
+                        <div class="p-8 rounded-2xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 text-center">
+                            <p class="text-gray-400">Параметры для широкоформатной печати скоро будут добавлены</p>
+                        </div>
+                    </div>
+
+                    <div id="gims-params" class="category-params hidden">
+                        <div class="p-8 rounded-2xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 text-center">
+                            <p class="text-gray-400">Параметры для номеров ГИМС скоро будут добавлены</p>
+                        </div>
+                    </div>
+
+                    <div id="notebooks-params" class="category-params hidden">
+                        <div class="p-8 rounded-2xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 text-center">
+                            <p class="text-gray-400">Параметры для блокнотов скоро будут добавлены</p>
+                        </div>
+                    </div>
+
+                    <div id="brochures-params" class="category-params hidden">
+                        <div class="p-8 rounded-2xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 text-center">
+                            <p class="text-gray-400">Параметры для брошюр скоро будут добавлены</p>
+                        </div>
+                    </div>
+
+                    <div id="calendars-params" class="category-params hidden">
+                        <div class="p-8 rounded-2xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 text-center">
+                            <p class="text-gray-400">Параметры для календарей скоро будут добавлены</p>
+                        </div>
+                    </div>
+
+                    <div id="certificates-params" class="category-params hidden">
+                        <div class="p-8 rounded-2xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 text-center">
+                            <p class="text-gray-400">Параметры для сертификатов и дипломов скоро будут добавлены</p>
+                        </div>
+                    </div>
+
+                    <div id="postcards-params" class="category-params hidden">
+                        <div class="p-8 rounded-2xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 text-center">
+                            <p class="text-gray-400">Параметры для открыток скоро будут добавлены</p>
+                        </div>
+                    </div>
+
+                    <div id="badges-params" class="category-params hidden">
+                        <div class="p-8 rounded-2xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 text-center">
+                            <p class="text-gray-400">Параметры для бирок и бейджей скоро будут добавлены</p>
+                        </div>
+                    </div>
+
+                    <div id="hangers-params" class="category-params hidden">
+                        <div class="p-8 rounded-2xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 text-center">
+                            <p class="text-gray-400">Параметры для хенгеров скоро будут добавлены</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая колонка - Итого -->
+                <div class="lg:sticky lg:top-24 h-fit">
+                    <div class="p-8 rounded-3xl bg-gradient-to-br from-violet-600/20 to-pink-600/20 border border-violet-500/30">
+                        <h3 class="text-2xl font-bold mb-6">Расчет стоимости</h3>
+
+                        <div class="space-y-4 mb-8">
+                            <div class="flex justify-between items-center py-3 border-b border-white/10">
+                                <span class="text-gray-400">Цена за единицу:</span>
+                                <span class="text-xl font-semibold price-glow"><span id="pricePerUnit" class="price-glow">8.80</span> ₽</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-6 border-t-2 border-violet-500/50">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-gray-300 text-lg">Итого:</span>
+                                <span class="text-4xl font-black gradient-text price-glow"><span id="totalPrice" class="price-glow">880</span> ₽</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 p-4 rounded-xl bg-white/5">
+                            <p class="text-sm text-gray-400 mb-2">💡 Подсказка</p>
+                            <p class="text-xs text-gray-500">Чем больше тираж, тем выгоднее цена за единицу. При заказе от 1000 шт действует минимальная цена.</p>
+                        </div>
+
+                        <a href="#" onclick="sendToForm(); return false;" class="block w-full mt-6 px-8 py-4 bg-gradient-to-r from-violet-600 to-pink-600 rounded-full font-semibold text-center hover:shadow-lg hover:shadow-violet-500/25 transition-all">
+                            Заказать
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/5 mt-16">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-2">
+                    <img src="https://i.imgur.com/DQeVtYp.png" alt="One Moment" class="h-10 w-auto">
+                </div>
+
+                <div class="text-gray-500 text-sm">
+                    © 2024 One Moment.
+                </div>
+
+                <a href="https://t.me/OneMomentDolgoprudny" target="_blank" class="flex items-center gap-2 text-gray-400 hover:text-white transition-colors">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+                    </svg>
+                    Telegram
+                </a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
