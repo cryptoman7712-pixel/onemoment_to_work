@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест Dadata</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/suggestions-jquery@21.12.0/dist/css/suggestions.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #1a1a1b;
+            color: white;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #333;
+            border-radius: 8px;
+            background: #2a2a2b;
+            color: white;
+        }
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            background: #2a2a2b;
+            border-radius: 8px;
+            border-left: 4px solid #8b5cf6;
+        }
+        .error {
+            border-left-color: #ef4444;
+        }
+        .success {
+            border-left-color: #10b981;
+        }
+    </style>
+</head>
+<body>
+    <h1>Тест Dadata автозаполнения</h1>
+
+    <p>Начните вводить адрес в Москве (минимум 3 символа):</p>
+
+    <input type="text" id="address" placeholder="Москва, ул. Пушкина...">
+
+    <div id="status" class="status">
+        Загрузка...
+    </div>
+
+    <div id="selected-info" style="margin-top: 20px; display: none;">
+        <h3>Выбранный адрес:</h3>
+        <pre id="address-data" style="background: #2a2a2b; padding: 15px; border-radius: 8px; overflow-x: auto;"></pre>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/suggestions-jquery@21.12.0/dist/js/jquery.suggestions.min.js"></script>
+
+    <script>
+        const token = '921e90bd5c8d79e7bdd186e38e48f131a52a169c';
+        const statusEl = document.getElementById('status');
+        const selectedInfo = document.getElementById('selected-info');
+        const addressData = document.getElementById('address-data');
+
+        function updateStatus(message, type = 'status') {
+            statusEl.className = 'status ' + type;
+            statusEl.textContent = message;
+        }
+
+        // Проверяем загрузку jQuery
+        if (typeof jQuery === 'undefined') {
+            updateStatus('❌ jQuery не загружен!', 'error');
+        } else if (typeof jQuery.fn.suggestions === 'undefined') {
+            updateStatus('❌ Dadata suggestions plugin не загружен!', 'error');
+        } else {
+            updateStatus('✅ jQuery и Dadata загружены. Версия jQuery: ' + jQuery.fn.jquery, 'success');
+
+            // Инициализация Dadata
+            try {
+                jQuery('#address').suggestions({
+                    token: token,
+                    type: 'ADDRESS',
+
+                    constraints: {
+                        locations: [{
+                            city: 'Москва',
+                            kladr_id: '7700000000000'
+                        }]
+                    },
+
+                    formatSelected: function(suggestion) {
+                        return suggestion.value;
+                    },
+
+                    onSelect: function(suggestion) {
+                        console.log('Выбран адрес:', suggestion);
+                        selectedInfo.style.display = 'block';
+                        addressData.textContent = JSON.stringify(suggestion, null, 2);
+                        updateStatus('✅ Адрес выбран успешно!', 'success');
+                    },
+
+                    minChars: 3,
+                    delay: 300,
+                    count: 5
+                });
+
+                updateStatus('✅ Dadata инициализирован. Токен: ' + token.substring(0, 10) + '... Начните вводить адрес.', 'success');
+            } catch (error) {
+                updateStatus('❌ Ошибка инициализации: ' + error.message, 'error');
+                console.error('Ошибка:', error);
+            }
+        }
+
+        // Проверка токена через API
+        fetch('https://suggestions.dadata.ru/suggestions/api/4_1/rs/suggest/address', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'Authorization': 'Token ' + token
+            },
+            body: JSON.stringify({ query: 'Москва, Пушкина' })
+        })
+        .then(response => {
+            console.log('Статус ответа API:', response.status);
+            return response.json();
+        })
+        .then(data => {
+            console.log('Ответ API:', data);
+            if (data.suggestions && data.suggestions.length > 0) {
+                console.log('✅ API токен работает! Найдено адресов:', data.suggestions.length);
+            }
+        })
+        .catch(error => {
+            console.error('❌ Ошибка проверки токена:', error);
+        });
+    </script>
+</body>
+</html>

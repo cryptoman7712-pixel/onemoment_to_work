@@ -56,447 +56,13 @@
     
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        * {
-            font-family: 'Inter', sans-serif;
-        }
-        
-        .gradient-text {
-            background: linear-gradient(135deg, #fff 0%, #a78bfa 50%, #f472b6 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        
-        .hero-gradient {
-            background: radial-gradient(ellipse at 50% 0%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
-                        radial-gradient(ellipse at 80% 50%, rgba(244, 114, 182, 0.1) 0%, transparent 40%);
-        }
-        
-        .card-hover {
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        .card-hover:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 25px 50px -12px rgba(139, 92, 246, 0.25);
-        }
-        
-        .line-animation {
-            background: linear-gradient(90deg, transparent, #a78bfa, transparent);
-            animation: shimmer 2s infinite;
-        }
-        
-        @keyframes shimmer {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(100%); }
-        }
-        
-        .floating {
-            animation: float 6s ease-in-out infinite;
-        }
-        
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-        }
-        
-        .scroll-indicator {
-            animation: bounce 2s infinite;
-        }
-        
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-            40% { transform: translateY(-10px); }
-            60% { transform: translateY(-5px); }
-        }
-
-        .marquee {
-            animation: marquee 20s linear infinite;
-        }
-        
-        @keyframes marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-    </style>
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
     
-    <script>
-        let captchaVerified = false;
-        let selectedTariff = null;
-
-        // Открыть форму с предвыбранным тарифом
-        function openModalWithTariff(tariff) {
-            selectedTariff = tariff;
-            openModal();
-            // Устанавливаем выбранный тариф
-            if (tariff) {
-                const radio = document.querySelector(`input[name="tariff"][value="${tariff}"]`);
-                if (radio) radio.checked = true;
-            }
-        }
-
-        // Проверка рабочего времени
-        function checkWorkingHours() {
-            // Получаем московское время
-            const now = new Date();
-            const moscowTime = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/Moscow' }));
-
-            const day = moscowTime.getDay(); // 0 = воскресенье, 1 = понедельник, ..., 6 = суббота
-            const hours = moscowTime.getHours();
-            const minutes = moscowTime.getMinutes();
-            const currentTimeInMinutes = hours * 60 + minutes;
-
-            // Рабочее время: Пн-Пт 10:00-18:30
-            const isWeekday = day >= 1 && day <= 5;
-            const startTime = 10 * 60; // 10:00 в минутах
-            const endTime = 18 * 60 + 30; // 18:30 в минутах
-
-            const isWorkingHours = isWeekday && currentTimeInMinutes >= startTime && currentTimeInMinutes < endTime;
-
-            return {
-                isOpen: isWorkingHours,
-                nextOpenDay: getNextOpenDay(day, hours)
-            };
-        }
-
-        // Определяем когда откроемся в следующий раз
-        function getNextOpenDay(currentDay, currentHours) {
-            // Если пятница после 18:30 или суббота или воскресенье
-            if (currentDay === 5 && currentHours >= 18) {
-                return 'понедельник';
-            } else if (currentDay === 6 || currentDay === 0) {
-                return 'понедельник';
-            } else if (currentDay >= 1 && currentDay <= 4) {
-                // Пн-Чт после 18:30
-                const days = ['понедельник', 'вторник', 'среду', 'четверг', 'пятницу'];
-                return days[currentDay]; // следующий день (currentDay+1-1 = currentDay, так как массив с 0)
-            } else {
-                return 'понедельник';
-            }
-        }
-
-        // Форматируем день с правильным предлогом
-        function formatDayWithPreposition(day) {
-            if (day === 'вторник') {
-                return 'во вторник';
-            }
-            return 'в ' + day;
-        }
-
-        // Обновление статуса работы
-        function updateWorkingStatus() {
-            const status = checkWorkingHours();
-            const badge = document.getElementById('workingStatusBadge');
-            const dot = document.getElementById('workingStatusDot');
-            const text = document.getElementById('workingStatusText');
-
-            if (status.isOpen) {
-                dot.className = 'w-2 h-2 bg-green-400 rounded-full animate-pulse';
-                text.textContent = 'Работаем прямо сейчас';
-            } else {
-                dot.className = 'w-2 h-2 bg-red-400 rounded-full';
-                text.textContent = `Откроемся ${formatDayWithPreposition(status.nextOpenDay)} в 10:00`;
-            }
-        }
-
-        function openModal() {
-            document.getElementById('modalForm').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-
-            // Инициализация капчи при открытии модалки
-            if (!window.captchaInitialized) {
-                initCaptcha();
-                window.captchaInitialized = true;
-            }
-
-            // Подставляем данные из калькулятора если они есть (с небольшой задержкой)
-            setTimeout(function() {
-                const orderDescription = localStorage.getItem('orderDescription');
-                const orderUrgency = localStorage.getItem('orderUrgency');
-                console.log('orderDescription from localStorage:', orderDescription);
-                console.log('orderUrgency from localStorage:', orderUrgency);
-
-                if (orderDescription) {
-                    const descField = document.getElementById('descriptionField');
-                    if (descField) {
-                        descField.value = orderDescription;
-                        console.log('Description field updated');
-                    } else {
-                        console.error('Description field not found');
-                    }
-                }
-
-                // Автоматически выбираем тариф
-                if (orderUrgency) {
-                    let tariffValue = 'standard';
-                    if (orderUrgency === 'standard') tariffValue = 'standard';
-                    else if (orderUrgency === 'urgent') tariffValue = 'urgent';
-                    else if (orderUrgency === 'lightning') tariffValue = 'lightning';
-
-                    const tariffRadio = document.querySelector(`input[name="tariff"][value="${tariffValue}"]`);
-                    if (tariffRadio) {
-                        tariffRadio.checked = true;
-                        console.log('Tariff auto-selected:', tariffValue);
-                    }
-                }
-
-                // Очищаем после использования
-                localStorage.removeItem('orderDescription');
-                localStorage.removeItem('orderPrice');
-                localStorage.removeItem('orderUrgency');
-            }, 100);
-        }
-        
-        function closeModal() {
-            document.getElementById('modalForm').classList.add('hidden');
-            document.body.style.overflow = 'auto';
-        }
-        
-        function initCaptcha() {
-            const container = document.getElementById('captcha');
-            const gradients = [
-                'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-                'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
-                'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
-                'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
-                'linear-gradient(135deg, #fa709a 0%, #fee140 100%)'
-            ];
-            
-            const randomGradient = gradients[Math.floor(Math.random() * gradients.length)];
-            const puzzleX = Math.floor(Math.random() * 150) + 50;
-            const puzzleY = 40;
-            
-            container.innerHTML = `
-                <div style="position: relative; width: 100%; max-width: 300px; height: 180px; background: ${randomGradient}; border-radius: 12px; overflow: hidden; margin-bottom: 12px;">
-                    <div id="puzzleHole" style="position: absolute; left: ${puzzleX}px; top: ${puzzleY}px; width: 50px; height: 50px; background: rgba(0,0,0,0.5); border: 2px solid rgba(255,255,255,0.3); border-radius: 8px; box-shadow: inset 0 0 10px rgba(0,0,0,0.8);"></div>
-                    <div id="puzzlePiece" style="position: absolute; left: 0; top: ${puzzleY}px; width: 50px; height: 50px; background: ${randomGradient}; background-position: -${puzzleX}px -${puzzleY}px; border: 2px solid rgba(139, 92, 246, 0.8); border-radius: 8px; cursor: grab; box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4); touch-action: none;"></div>
-                </div>
-                <div style="position: relative; width: 100%; max-width: 300px; height: 40px; background: rgba(255,255,255,0.05); border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
-                    <div id="sliderTrack" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(90deg, rgba(139, 92, 246, 0.2), rgba(244, 114, 182, 0.2));"></div>
-                    <div id="sliderButton" style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 50px; height: 36px; background: linear-gradient(135deg, #8b5cf6, #f472b6); border-radius: 18px; cursor: grab; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(139, 92, 246, 0.4); touch-action: none;">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
-                            <path d="M9 18l6-6-6-6"/>
-                        </svg>
-                    </div>
-                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: rgba(255,255,255,0.4); font-size: 14px; pointer-events: none; user-select: none;">Сдвиньте слайдер вправо</div>
-                </div>
-            `;
-            
-            const sliderButton = container.querySelector('#sliderButton');
-            const puzzlePiece = container.querySelector('#puzzlePiece');
-            const sliderTrack = container.querySelector('#sliderTrack');
-            let isDragging = false;
-            let startX = 0;
-            let currentX = 0;
-            const maxSlide = 250;
-            
-            function getClientX(e) {
-                return e.touches ? e.touches[0].clientX : e.clientX;
-            }
-            
-            function startDrag(e) {
-                e.preventDefault();
-                isDragging = true;
-                startX = getClientX(e) - currentX;
-                sliderButton.style.cursor = 'grabbing';
-                puzzlePiece.style.cursor = 'grabbing';
-            }
-            
-            function moveDrag(e) {
-                if (!isDragging) return;
-                e.preventDefault();
-                
-                let newX = getClientX(e) - startX;
-                newX = Math.max(0, Math.min(newX, maxSlide));
-                currentX = newX;
-                
-                sliderButton.style.left = newX + 'px';
-                puzzlePiece.style.left = newX + 'px';
-            }
-            
-            function endDrag() {
-                if (!isDragging) return;
-                isDragging = false;
-                sliderButton.style.cursor = 'grab';
-                puzzlePiece.style.cursor = 'grab';
-                
-                const diff = Math.abs(currentX - puzzleX);
-                if (diff < 10) {
-                    captchaVerified = true;
-                    puzzlePiece.style.border = '2px solid #10b981';
-                    sliderButton.style.background = 'linear-gradient(135deg, #10b981, #059669)';
-                    sliderButton.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>';
-                    sliderTrack.style.background = 'rgba(16, 185, 129, 0.3)';
-                } else {
-                    setTimeout(() => {
-                        sliderButton.style.transition = 'left 0.3s';
-                        puzzlePiece.style.transition = 'left 0.3s';
-                        sliderButton.style.left = '0';
-                        puzzlePiece.style.left = '0';
-                        currentX = 0;
-                        
-                        setTimeout(() => {
-                            sliderButton.style.transition = '';
-                            puzzlePiece.style.transition = '';
-                        }, 300);
-                    }, 200);
-                }
-            }
-            
-            // Mouse events
-            sliderButton.addEventListener('mousedown', startDrag);
-            document.addEventListener('mousemove', moveDrag);
-            document.addEventListener('mouseup', endDrag);
-            
-            // Touch events для мобильных
-            sliderButton.addEventListener('touchstart', startDrag, { passive: false });
-            document.addEventListener('touchmove', moveDrag, { passive: false });
-            document.addEventListener('touchend', endDrag);
-        }
-        
-        // Маска для телефона
-        function phoneMask(input) {
-            // Сохраняем позицию курсора
-            let cursorPos = input.selectionStart;
-            let value = input.value;
-            
-            // Убираем все кроме цифр
-            let numbers = value.replace(/\D/g, '');
-            
-            // Убираем первую 7 если есть
-            if (numbers.startsWith('7')) {
-                numbers = numbers.substring(1);
-            }
-            
-            // Если начинается с 8, тоже убираем
-            if (numbers.startsWith('8')) {
-                numbers = numbers.substring(1);
-            }
-            
-            // Ограничиваем 10 цифрами
-            numbers = numbers.substring(0, 10);
-            
-            // Форматируем
-            let formatted = '+7';
-            
-            if (numbers.length > 0) {
-                formatted += ' (' + numbers.substring(0, 3);
-            }
-            if (numbers.length >= 4) {
-                formatted += ') ' + numbers.substring(3, 6);
-            }
-            if (numbers.length >= 7) {
-                formatted += '-' + numbers.substring(6, 8);
-            }
-            if (numbers.length >= 9) {
-                formatted += '-' + numbers.substring(8, 10);
-            }
-            
-            // Если пустое - оставляем +7 с пробелом
-            if (numbers.length === 0) {
-                formatted = '+7 ';
-            }
-            
-            input.value = formatted;
-            
-            // Восстанавливаем позицию курсора в конец
-            const newLength = formatted.length;
-            input.setSelectionRange(newLength, newLength);
-        }
-        
-        // Предотвращаем удаление +7
-        function preventDelete(event) {
-            const input = event.target;
-            const cursorPos = input.selectionStart;
-            const value = input.value;
-            
-            // Запрещаем удалять если курсор на позиции +7 
-            if ((event.key === 'Backspace' && cursorPos <= 3) || 
-                (event.key === 'Delete' && cursorPos < 3)) {
-                event.preventDefault();
-                return false;
-            }
-        }
-        
-        // Валидация файла
-        function validateFileSize(input) {
-            const maxSize = 50 * 1024 * 1024; // 50 МБ в байтах
-            
-            if (input.files.length > 0) {
-                const fileSize = input.files[0].size;
-                
-                if (fileSize > maxSize) {
-                    alert('Размер файла превышает 50 МБ. Пожалуйста, отправьте файл в наш Telegram или загрузите ссылку на облако.');
-                    input.value = '';
-                    return false;
-                }
-            }
-            return true;
-        }
-        
-        // Валидация формы
-        function validateForm(event) {
-            // Проверка капчи
-            if (!captchaVerified) {
-                event.preventDefault();
-                alert('Пожалуйста, пройдите проверку капчи');
-                return false;
-            }
-            
-            // Проверка телефона (если заполнен)
-            const phoneInput = document.querySelector('input[name="phone"]');
-            const phoneValue = phoneInput.value.replace(/\D/g, '');
-            
-            // Если введено больше чем просто +7, проверяем полноту
-            if (phoneInput.value.length > 3 && phoneValue.length !== 11) {
-                event.preventDefault();
-                alert('Пожалуйста, введите полный номер телефона');
-                return false;
-            }
-            
-            return true;
-        }
-        
-        function showSuccess() {
-            document.getElementById('successModal').classList.remove('hidden');
-            setTimeout(function() {
-                document.getElementById('successModal').classList.add('hidden');
-                document.body.style.overflow = 'auto';
-            }, 3000);
-        }
-        
-        // Закрытие по клику вне модалки
-        window.onclick = function(event) {
-            const modal = document.getElementById('modalForm');
-            if (event.target == modal) {
-                closeModal();
-            }
-        }
-        
-        // Проверка успешной отправки
-        window.onload = function() {
-            const urlParams = new URLSearchParams(window.location.search);
-            if (urlParams.get('success') === '1') {
-                showSuccess();
-                // Убираем ?success=1 из URL
-                window.history.replaceState({}, document.title, window.location.pathname);
-            }
-
-            // Открываем модальное окно если параметр openModal=true
-            if (urlParams.get('openModal') === 'true') {
-                openModal();
-                // Убираем ?openModal=true из URL
-                window.history.replaceState({}, document.title, window.location.pathname);
-            }
-
-            // Обновляем статус при загрузке страницы
-            updateWorkingStatus();
-
-            // Обновляем статус каждую минуту
-            setInterval(updateWorkingStatus, 60000);
-        }
-    </script>
+    
+    <!-- PDF.js library for font validation -->
+    <!-- Dadata CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/suggestions-jquery@21.12.0/dist/css/suggestions.min.css">
 </head>
 <body class="bg-[#0a0a0b] text-white overflow-x-hidden">
     
@@ -533,10 +99,15 @@
             </div>
             
             <!-- Main heading -->
-            <h1 class="text-4xl md:text-5xl lg:text-6xl font-black leading-tight mb-4">
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-black leading-tight mb-2">
                 <span class="text-white">Дорого,</span><br>
                 <span class="gradient-text">но быстро.</span>
             </h1>
+
+            <!-- Subheading note -->
+            <p class="text-base text-gray-500 mb-4">
+                Не пугайтесь, при стандартных сроках мы умеем делать дешево :-)
+            </p>
 
             <!-- Subtitle -->
             <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-8 leading-relaxed">
@@ -568,7 +139,7 @@
                     <div class="text-gray-500 text-sm">10:00 – 18:30</div>
                 </div>
                 <div class="text-center">
-                    <div class="text-4xl md:text-5xl font-bold gradient-text mb-2">1000+</div>
+                    <div class="text-4xl md:text-5xl font-bold gradient-text mb-2">5000+</div>
                     <div class="text-gray-500 text-sm">довольных клиентов</div>
                 </div>
                 <div class="text-center">
@@ -1098,8 +669,8 @@
                             </div>
                             <div class="flex-1">
                                 <h4 class="font-bold mb-1">Email</h4>
-                                <a href="/cdn-cgi/l/email-protection#365e535a5a59765958535b595b53584218594451" class="text-pink-400 hover:underline block"><span class="__cf_email__" data-cfemail="6008050c0c0f200f0e050d0f0d050e144e0f1207">[email&#160;protected]</span></a>
-                                <a href="/cdn-cgi/l/email-protection#ffc8cfc6cfc7cfccbf93968c8bd18d8a" class="text-pink-400 hover:underline block text-sm"><span class="__cf_email__" data-cfemail="5067606960686063103c3923247e2225">[email&#160;protected]</span></a>
+                                <a href="mailto:hello@onemoment.org" class="text-pink-400 hover:underline block">hello@onemoment.org</a>
+                                <a href="mailto:7090803@list.ru" class="text-pink-400 hover:underline block text-sm">7090803@list.ru</a>
                             </div>
                         </div>
                     </div>
@@ -1188,7 +759,7 @@
                 <h3 class="text-3xl font-bold mb-2 gradient-text">Оставить заявку</h3>
                 <p class="text-gray-400 mb-8">Заполните форму, и мы свяжемся с вами в течение 5 минут</p>
 
-                <form action="send_telegram.php" method="POST" enctype="multipart/form-data" class="space-y-6">
+                <form action="send_telegram_yandex.php" method="POST" enctype="multipart/form-data" class="space-y-6">
                     <!-- Выбор тарифа -->
                     <div>
                         <label class="block text-sm font-semibold mb-3">Как быстро вам нужно? <span class="text-red-400">*</span></label>
@@ -1258,6 +829,57 @@
                         </p>
                     </div>
 
+                    <!-- Доставка -->
+                    <div id="deliverySection">
+                        <label class="block text-sm font-semibold mb-3">Нужна доставка по Москве?</label>
+                        <div class="mb-4">
+                            <label class="flex items-center gap-3 cursor-pointer">
+                                <input type="checkbox" id="needDelivery" name="needDelivery" value="yes" class="w-5 h-5 rounded border-white/20 bg-white/5 text-violet-600 focus:ring-violet-500 focus:ring-offset-0">
+                                <span class="text-gray-300">Да, мне нужна курьерская доставка</span>
+                            </label>
+                        </div>
+
+                        <!-- Блок с вариантами доставки (скрыт по умолчанию) -->
+                        <div id="deliveryOptions" class="hidden space-y-4">
+                            <!-- Адрес доставки -->
+                            <div>
+                                <label class="block text-sm font-medium mb-2 text-gray-300">Адрес доставки</label>
+                                <input type="text" id="deliveryAddress" name="deliveryAddress" placeholder="Москва, ул. Пушкина, д. 10" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:border-violet-500 focus:outline-none transition-colors">
+                            </div>
+
+                            <!-- Варианты доставки -->
+                            <div>
+                                <label class="block text-sm font-medium mb-3 text-gray-300">Выберите способ доставки</label>
+                                <div class="space-y-2" id="deliveryTypeOptions">
+                                    <!-- Варианты будут загружены через JS -->
+                                    <div class="text-center py-4 text-gray-500">
+                                        <svg class="animate-spin h-5 w-5 mx-auto mb-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                        </svg>
+                                        Загрузка вариантов доставки...
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Стоимость доставки -->
+                            <div id="deliveryCost" class="hidden p-4 bg-violet-500/10 border border-violet-500/30 rounded-xl">
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <div class="font-semibold text-white">Стоимость доставки</div>
+                                        <div class="text-sm text-gray-400" id="deliveryInfo"></div>
+                                    </div>
+                                    <div class="text-2xl font-bold text-violet-400" id="deliveryPrice">
+                                        0 ₽
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <input type="hidden" id="deliveryPriceValue" name="deliveryPrice" value="0">
+                        <input type="hidden" id="deliveryType" name="deliveryType" value="">
+                    </div>
+
                     <!-- Имя -->
                     <div>
                         <label class="block text-sm font-semibold mb-2">Ваше имя <span class="text-red-400">*</span></label>
@@ -1320,6 +942,17 @@
         </div>
     </a>
 
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+    <!-- Scripts loaded at the end for better performance -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+    <!-- Dadata for address autocomplete -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/suggestions-jquery@21.12.0/dist/js/jquery.suggestions.min.js"></script>
+
+    <!-- Custom Scripts -->
+    <script src="js/pdf-validator.js"></script>
+    <script src="js/delivery-handler.js"></script>
+    <script src="js/dadata-handler.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>

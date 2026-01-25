@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Срочная печать визиток, баннеров, листовок за 15 минут в Долгопрудном | One Moment</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Типография One Moment в Долгопрудном: срочная печать визиток, баннеров, листовок, стикеров за 15 минут. Работаем с 10:00 до 18:30. Рейтинг 4.9 ⭐ Звоните: +7 915 084 29 11">
+<meta name="keywords" content="типография долгопрудный, срочная печать, печать визиток, визитки срочно, печать листовок, баннеры печать, стикеры на заказ, наклейки печать, постеры срочно, каталоги печать, буклеты печать, печать за 15 минут, типография экспресс, печать визиток долгопрудный, срочная печать визиток, печать баннеров долгопрудный, типография рядом, флаеры печать, широкоформатная печать, печать a4, печать a3, печать a0, цифровая печать, офсетная печать, ламинирование, тиснение визиток, уф лак, визитки премиум, листовки срочно, буклеты срочно, каталоги срочно, печать документов, копировальный центр долгопрудный, типография лихачевское шоссе, печать презентаций, печать на бумаге, печать на пластике, печать на виниле, баннер срочно, вывески печать, наклейки на заказ, стикеры срочно, голографические наклейки, высечка наклейок, печать плакатов, постеры a1, печать афиш, рекламная полиграфия, полиграфия долгопрудный, дизайн макетов, помощь с макетом, печать с макетом, типография круглосуточно, типография недорого, дешевая печать, качественная печать, быстрая печать, печать в день заказа, печать за час, экспресс типография, срочная типография, печать онлайн заказ, листовки москва, визитки москва, печать москва срочно, визитки долгопрудный, печать долгопрудный, типография москва, листовки москва недорого, баннеры москва, стикеры москва, печать визиток москва, срочная печать москва, типография сао москва, визитки сао, печать сао, полиграфия сао, типография вао москва, визитки вао, печать вао, типография сзао москва, визитки сзао, типография свао москва, визитки свао, печать свао, типография химки, визитки химки, печать химки, листовки химки, типография лобня, визитки лобня, печать лобня, листовки лобня, типография мытищи, визитки мытищи, печать мытищи, типография королев, визитки королев, печать королев, типография зеленоград, визитки зеленоград, печать зеленоград, типография рядом со мной, печать рядом со мной, визитки рядом, типография север москвы, печать север москвы, типография дмитровское шоссе, печать дмитровское шоссе, типография алтуфьевское шоссе, типография водники, визитки водники, типография речной вокзал, печать речной вокзал, типография ховрино, типография бескудниково, типография лихоборы, печать лихоборы, типография левобережная, типография войковская, печать войковская, типография сходненская, типография тушино, печать тушино, типография планерная, типография медведково, печать медведково, типография бабушкинская, типография алтуфьево, печать алтуфьево, типография отрадное, визитки отрадное, типография бибирево, печать бибирево">    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Срочная печать за 15 минут в Долгопрудном | One Moment">
+    <meta property="og:description" content="Типография One Moment: визитки, баннеры, листовки, стикеры. Готовность от 15 минут. Рейтинг 4.9 ⭐">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://onemoment.org">
+    <meta property="og:image" content="https://i.imgur.com/DQeVtYp.png">
+    
+    <!-- Schema.org разметка для LocalBusiness -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "One Moment",
+      "description": "Типография срочной печати визиток, баннеров, листовок, стикеров",
+      "image": "https://i.imgur.com/DQeVtYp.png",
+      "telephone": "+79150842911",
+      "email": "hello@onemoment.org",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Лихачёвское шоссе, д. 1 корп. 4",
+        "addressLocality": "Долгопрудный",
+        "addressRegion": "Московская область",
+        "addressCountry": "RU"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "55.937367",
+        "longitude": "37.488838"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "10:00",
+          "closes": "18:30"
+        }
+      ],
+      "priceRange": "₽₽",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "99"
+      },
+      "url": "https://onemoment.org"
+    }
+    </script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <script>
+        let captchaVerified = false;
+        let selectedTariff = null;
+        let pdfValidationPassed = null; // null = не проверялось, true = OK, false = ошибка
+
+        // Открыть форму с предвыбранным тарифом
+        function openModalWithTariff(tariff) {
+            selectedTariff = tariff;
+            openModal();
+            // Устанавливаем выбранный тариф
+            if (tariff) {
+                const radio = document.querySelector(`input[name="tariff"][value="${tariff}"]`);
+                if (radio) radio.checked = true;
+            }
+        }
+
+        // Проверка рабочего времени
+        function checkWorkingHours() {
+            // Получаем московское время
+            const now = new Date();
+            const moscowTime = new Date(now.toLocaleString('en-US', { timeZone: 'Europe/Moscow' }));
+
+            const day = moscowTime.getDay(); // 0 = воскресенье, 1 = понедельник, ..., 6 = суббота
+            const hours = moscowTime.getHours();
+            const minutes = moscowTime.getMinutes();
+            const currentTimeInMinutes = hours * 60 + minutes;
+
+            // Рабочее время: Пн-Пт 10:00-18:30
+            const isWeekday = day >= 1 && day <= 5;
+            const startTime = 10 * 60; // 10:00 в минутах
+            const endTime = 18 * 60 + 30; // 18:30 в минутах
+
+            const isWorkingHours = isWeekday && currentTimeInMinutes >= startTime && currentTimeInMinutes < endTime;
+
+            return {
+                isOpen: isWorkingHours,
+                nextOpenDay: getNextOpenDay(day, hours)
+            };
+        }
+
+        // Определяем когда откроемся в следующий раз
+        function getNextOpenDay(currentDay, currentHours) {
+            // Если пятница после 18:30 или суббота или воскресенье
+            if (currentDay === 5 && currentHours >= 18) {
+                return 'понедельник';
+            } else if (currentDay === 6 || currentDay === 0) {
+                return 'понедельник';
+            } else if (currentDay >= 1 && currentDay <= 4) {
+                // Пн-Чт после 18:30
+                const days = ['понедельник', 'вторник', 'среду', 'четверг', 'пятницу'];
+                return days[currentDay]; // следующий день (currentDay+1-1 = currentDay, так как массив с 0)
+            } else {
+                return 'понедельник';
+            }
+        }
+
+        // Форматируем день с правильным предлогом
+        function formatDayWithPreposition(day) {
+            if (day === 'вторник') {
+                return 'во вторник';
+            }
+            return 'в ' + day;
+        }
+
+        // Обновление статуса работы
+        function updateWorkingStatus() {
+            const status = checkWorkingHours();
+            const badge = document.getElementById('workingStatusBadge');
+            const dot = document.getElementById('workingStatusDot');
+            const text = document.getElementById('workingStatusText');
+
+            if (status.isOpen) {
+                dot.className = 'w-2 h-2 bg-green-400 rounded-full animate-pulse';
+                text.textContent = 'Работаем прямо сейчас';
+            } else {
+                dot.className = 'w-2 h-2 bg-red-400 rounded-full';
+                text.textContent = `Откроемся ${formatDayWithPreposition(status.nextOpenDay)} в 10:00`;
+            }
+        }
+
+        function openModal() {
+            document.getElementById('modalForm').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+
+            // Инициализация капчи при открытии модалки
+            if (!window.captchaInitialized) {
+                initCaptcha();
+                window.captchaInitialized = true;
+            }
+
+            // Подставляем данные из калькулятора если они есть (с небольшой задержкой)
+            setTimeout(function() {
+                const orderDescription = localStorage.getItem('orderDescription');
+                const orderUrgency = localStorage.getItem('orderUrgency');
+                console.log('orderDescription from localStorage:', orderDescription);
+                console.log('orderUrgency from localStorage:', orderUrgency);
+
+                if (orderDescription) {
+                    const descField = document.getElementById('descriptionField');
+                    if (descField) {
+                        descField.value = orderDescription;
+                        console.log('Description field updated');
+                    } else {
+                        console.error('Description field not found');
+                    }
+                }
+
+                // Автоматически выбираем тариф
+                if (orderUrgency) {
+                    let tariffValue = 'standard';
+                    if (orderUrgency === 'standard') tariffValue = 'standard';
+                    else if (orderUrgency === 'urgent') tariffValue = 'urgent';
+                    else if (orderUrgency === 'lightning') tariffValue = 'lightning';
+
+                    const tariffRadio = document.querySelector(`input[name="tariff"][value="${tariffValue}"]`);
+                    if (tariffRadio) {
+                        tariffRadio.checked = true;
+                        console.log('Tariff auto-selected:', tariffValue);
+                    }
+                }
+
+                // Очищаем после использования
+                localStorage.removeItem('orderDescription');
+                localStorage.removeItem('orderPrice');
+                localStorage.removeItem('orderUrgency');
+            }, 100);
+        }
+        
+        function closeModal() {
+            document.getElementById('modalForm').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+        
+        function initCaptcha() {
+            const container = document.getElementById('captcha');
+            const gradients = [
+                'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+                'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+                'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
+                'linear-gradient(135deg, #fa709a 0%, #fee140 100%)'
+            ];
+            
+            const randomGradient = gradients[Math.floor(Math.random() * gradients.length)];
+            const puzzleX = Math.floor(Math.random() * 150) + 50;
+            const puzzleY = 40;
+            
+            container.innerHTML = `
+                <div style="position: relative; width: 100%; max-width: 300px; height: 180px; background: ${randomGradient}; border-radius: 12px; overflow: hidden; margin-bottom: 12px;">
+                    <div id="puzzleHole" style="position: absolute; left: ${puzzleX}px; top: ${puzzleY}px; width: 50px; height: 50px; background: rgba(0,0,0,0.5); border: 2px solid rgba(255,255,255,0.3); border-radius: 8px; box-shadow: inset 0 0 10px rgba(0,0,0,0.8);"></div>
+                    <div id="puzzlePiece" style="position: absolute; left: 0; top: ${puzzleY}px; width: 50px; height: 50px; background: ${randomGradient}; background-position: -${puzzleX}px -${puzzleY}px; border: 2px solid rgba(139, 92, 246, 0.8); border-radius: 8px; cursor: grab; box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4); touch-action: none;"></div>
+                </div>
+                <div style="position: relative; width: 100%; max-width: 300px; height: 40px; background: rgba(255,255,255,0.05); border-radius: 20px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);">
+                    <div id="sliderTrack" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(90deg, rgba(139, 92, 246, 0.2), rgba(244, 114, 182, 0.2));"></div>
+                    <div id="sliderButton" style="position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 50px; height: 36px; background: linear-gradient(135deg, #8b5cf6, #f472b6); border-radius: 18px; cursor: grab; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(139, 92, 246, 0.4); touch-action: none;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                            <path d="M9 18l6-6-6-6"/>
+                        </svg>
+                    </div>
+                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: rgba(255,255,255,0.4); font-size: 14px; pointer-events: none; user-select: none;">Сдвиньте слайдер вправо</div>
+                </div>
+            `;
+            
+            const sliderButton = container.querySelector('#sliderButton');
+            const puzzlePiece = container.querySelector('#puzzlePiece');
+            const sliderTrack = container.querySelector('#sliderTrack');
+            let isDragging = false;
+            let startX = 0;
+            let currentX = 0;
+            const maxSlide = 250;
+            
+            function getClientX(e) {
+                return e.touches ? e.touches[0].clientX : e.clientX;
+            }
+            
+            function startDrag(e) {
+                e.preventDefault();
+                isDragging = true;
+                startX = getClientX(e) - currentX;
+                sliderButton.style.cursor = 'grabbing';
+                puzzlePiece.style.cursor = 'grabbing';
+            }
+            
+            function moveDrag(e) {
+                if (!isDragging) return;
+                e.preventDefault();
+                
+                let newX = getClientX(e) - startX;
+                newX = Math.max(0, Math.min(newX, maxSlide));
+                currentX = newX;
+                
+                sliderButton.style.left = newX + 'px';
+                puzzlePiece.style.left = newX + 'px';
+            }
+            
+            function endDrag() {
+                if (!isDragging) return;
+                isDragging = false;
+                sliderButton.style.cursor = 'grab';
+                puzzlePiece.style.cursor = 'grab';
+                
+                const diff = Math.abs(currentX - puzzleX);
+                if (diff < 10) {
+                    captchaVerified = true;
+                    puzzlePiece.style.border = '2px solid #10b981';
+                    sliderButton.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+                    sliderButton.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg>';
+                    sliderTrack.style.background = 'rgba(16, 185, 129, 0.3)';
+                } else {
+                    setTimeout(() => {
+                        sliderButton.style.transition = 'left 0.3s';
+                        puzzlePiece.style.transition = 'left 0.3s';
+                        sliderButton.style.left = '0';
+                        puzzlePiece.style.left = '0';
+                        currentX = 0;
+                        
+                        setTimeout(() => {
+                            sliderButton.style.transition = '';
+                            puzzlePiece.style.transition = '';
+                        }, 300);
+                    }, 200);
+                }
+            }
+            
+            // Mouse events
+            sliderButton.addEventListener('mousedown', startDrag);
+            document.addEventListener('mousemove', moveDrag);
+            document.addEventListener('mouseup', endDrag);
+            
+            // Touch events для мобильных
+            sliderButton.addEventListener('touchstart', startDrag, { passive: false });
+            document.addEventListener('touchmove', moveDrag, { passive: false });
+            document.addEventListener('touchend', endDrag);
+        }
+        
+        // Маска для телефона
+        function phoneMask(input) {
+            // Сохраняем позицию курсора
+            let cursorPos = input.selectionStart;
+            let value = input.value;
+            
+            // Убираем все кроме цифр
+            let numbers = value.replace(/\D/g, '');
+            
+            // Убираем первую 7 если есть
+            if (numbers.startsWith('7')) {
+                numbers = numbers.substring(1);
+            }
+            
+            // Если начинается с 8, тоже убираем
+            if (numbers.startsWith('8')) {
+                numbers = numbers.substring(1);
+            }
+            
+            // Ограничиваем 10 цифрами
+            numbers = numbers.substring(0, 10);
+            
+            // Форматируем
+            let formatted = '+7';
+            
+            if (numbers.length > 0) {
+                formatted += ' (' + numbers.substring(0, 3);
+            }
+            if (numbers.length >= 4) {
+                formatted += ') ' + numbers.substring(3, 6);
+            }
+            if (numbers.length >= 7) {
+                formatted += '-' + numbers.substring(6, 8);
+            }
+            if (numbers.length >= 9) {
+                formatted += '-' + numbers.substring(8, 10);
+            }
+            
+            // Если пустое - оставляем +7 с пробелом
+            if (numbers.length === 0) {
+                formatted = '+7 ';
+            }
+            
+            input.value = formatted;
+            
+            // Восстанавливаем позицию курсора в конец
+            const newLength = formatted.length;
+            input.setSelectionRange(newLength, newLength);
+        }
+        
+        // Предотвращаем удаление +7
+        function preventDelete(event) {
+            const input = event.target;
+            const cursorPos = input.selectionStart;
+            const value = input.value;
+            
+            // Запрещаем удалять если курсор на позиции +7 
+            if ((event.key === 'Backspace' && cursorPos <= 3) || 
+                (event.key === 'Delete' && cursorPos < 3)) {
+                event.preventDefault();
+                return false;
+            }
+        }
+        
+        // Валидация файла
+        function validateFileSize(input) {
+            const maxSize = 50 * 1024 * 1024; // 50 МБ в байтах
+            
+            if (input.files.length > 0) {
+                const file = input.files[0];
+                const fileSize = file.size;
+                
+                if (fileSize > maxSize) {
+                    alert('Размер файла превышает 50 МБ. Пожалуйста, отправьте файл в наш Telegram или загрузите ссылку на облако.');
+                    input.value = '';
+                    return false;
+                }
+                
+                // Проверяем PDF на встроенные шрифты
+                if (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf')) {
+                    validatePDFFonts(file, input);
+                } else {
+                    // Для не-PDF файлов разрешаем отправку
+                    pdfValidationPassed = true;
+                    removePDFMessages();
+                }
+            }
+            return true;
+        }
+        
+        // Функция проверки шрифтов в PDF
+        async function validatePDFFonts(file, inputElement) {
+            // Проверяем что PDF.js загружен
+            if (typeof pdfjsLib === 'undefined') {
+                console.error('PDF.js library not loaded');
+                pdfValidationPassed = true;
+                showPDFError(inputElement);
+                return;
+            }
+            
+            // Показываем индикатор загрузки
+            removePDFMessages();
+            const loadingIndicator = createLoadingIndicator();
+            inputElement.parentElement.appendChild(loadingIndicator);
+            
+            try {
+                const arrayBuffer = await file.arrayBuffer();
+                const pdf = await pdfjsLib.getDocument({data: arrayBuffer}).promise;
+                
+                let hasNonEmbeddedFonts = false;
+                let fontIssues = [];
+                
+                // Проверяем первые 3 страницы (для скорости)
+                const pagesToCheck = Math.min(3, pdf.numPages);
+                
+                for (let pageNum = 1; pageNum <= pagesToCheck; pageNum++) {
+                    const page = await pdf.getPage(pageNum);
+                    
+                    // Получаем список операций на странице
+                    const operators = await page.getOperatorList();
+                    
+                    // Ищем использование шрифтов
+                    for (let i = 0; i < operators.fnArray.length; i++) {
+                        if (operators.fnArray[i] === pdfjsLib.OPS.setFont) {
+                            const fontName = operators.argsArray[i][0];
+                            
+                            // Проверяем базовые системные шрифты (обычно не встроены)
+                            const systemFonts = ['Helvetica', 'Times', 'Courier', 'Arial', 'Symbol', 'ZapfDingbats'];
+                            const isSystemFont = systemFonts.some(sf => fontName.includes(sf));
+                            
+                            if (isSystemFont && !fontIssues.includes(fontName)) {
+                                hasNonEmbeddedFonts = true;
+                                fontIssues.push(fontName);
+                            }
+                        }
+                    }
+                }
+                
+                // Удаляем индикатор загрузки
+                loadingIndicator.remove();
+                
+                if (hasNonEmbeddedFonts) {
+                    // Шрифты НЕ встроены - показываем предупреждение
+                    pdfValidationPassed = false;
+                    showPDFWarning(fontIssues, inputElement);
+                } else {
+                    // Всё ОК - шрифты встроены
+                    pdfValidationPassed = true;
+                    showPDFSuccess(inputElement);
+                }
+                
+            } catch (error) {
+                console.error('Ошибка проверки PDF:', error);
+                loadingIndicator.remove();
+                
+                // При ошибке разрешаем отправку с предупреждением
+                pdfValidationPassed = true;
+                showPDFError(inputElement);
+            }
+        }
+        
+        // Создание индикатора загрузки
+        function createLoadingIndicator() {
+            const div = document.createElement('div');
+            div.id = 'pdfCheckLoading';
+            div.className = 'text-violet-400 text-sm mt-3 flex items-center gap-2';
+            div.innerHTML = `
+                <svg class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <span>Проверяем макет на встроенные шрифты...</span>
+            `;
+            return div;
+        }
+        
+        // Показать предупреждение о проблемных шрифтах
+        function showPDFWarning(fontIssues, inputElement) {
+            const warning = document.createElement('div');
+            warning.id = 'pdfWarning';
+            warning.className = 'mt-3 p-4 bg-red-500/10 border border-red-500/50 rounded-xl';
+            warning.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <svg class="w-6 h-6 text-red-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                    </svg>
+                    <div class="flex-1">
+                        <div class="font-semibold text-red-400 mb-2">⚠️ Возможны проблемы с шрифтами!</div>
+                        <div class="text-sm text-gray-300 mb-3">
+                            В вашем PDF обнаружены системные шрифты. При печати текст может отображаться неправильно.
+                        </div>
+                        ${fontIssues.length > 0 ? `
+                            <div class="text-xs text-gray-400 mb-3">
+                                Обнаружены: <span class="text-red-300">${fontIssues.join(', ')}</span>
+                            </div>
+                        ` : ''}
+                        <div class="text-sm text-gray-300 mb-3">
+                            <strong>Как исправить:</strong>
+                            <ul class="list-disc list-inside mt-2 space-y-1 text-xs">
+                                <li>В Illustrator: File → Save As → PDF → Embed All Fonts</li>
+                                <li>В Photoshop: экспортируйте в PDF с "Embed Fonts"</li>
+                                <li>В Figma/Sketch: переведите текст в кривые перед экспортом</li>
+                                <li>Или конвертируйте текст в кривые (outline/convert to curves)</li>
+                            </ul>
+                        </div>
+                        <label class="flex items-start gap-2 mt-3 cursor-pointer">
+                            <input type="checkbox" id="acceptRisk" class="mt-1" onchange="handleRiskAcceptance()">
+                            <span class="text-xs text-gray-400">Я понимаю риски и готов принять ответственность за возможные проблемы с текстом при печати. Или закажу правку макета у вашего дизайнера (+500₽)</span>
+                        </label>
+                    </div>
+                </div>
+            `;
+            inputElement.parentElement.appendChild(warning);
+        }
+        
+        // Показать сообщение об успехе
+        function showPDFSuccess(inputElement) {
+            const success = document.createElement('div');
+            success.id = 'pdfSuccess';
+            success.className = 'mt-3 p-4 bg-green-500/10 border border-green-500/50 rounded-xl flex items-center gap-3';
+            success.innerHTML = `
+                <svg class="w-6 h-6 text-green-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <div>
+                    <div class="font-semibold text-green-400">✅ Макет готов к печати!</div>
+                    <div class="text-sm text-gray-300 mt-1">Проверка пройдена. Можно отправлять заявку.</div>
+                </div>
+            `;
+            inputElement.parentElement.appendChild(success);
+        }
+        
+        // Показать сообщение об ошибке проверки
+        function showPDFError(inputElement) {
+            const error = document.createElement('div');
+            error.id = 'pdfWarning';
+            error.className = 'mt-3 p-4 bg-yellow-500/10 border border-yellow-500/50 rounded-xl';
+            error.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <svg class="w-6 h-6 text-yellow-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <div class="text-sm text-gray-300">
+                        Не удалось автоматически проверить макет. Наш дизайнер проверит его вручную после получения заявки.
+                    </div>
+                </div>
+            `;
+            inputElement.parentElement.appendChild(error);
+        }
+        
+        // Удалить все сообщения о PDF
+        function removePDFMessages() {
+            document.getElementById('pdfWarning')?.remove();
+            document.getElementById('pdfSuccess')?.remove();
+            document.getElementById('pdfCheckLoading')?.remove();
+        }
+        
+        // Обработка принятия риска
+        function handleRiskAcceptance() {
+            const checkbox = document.getElementById('acceptRisk');
+            pdfValidationPassed = checkbox?.checked || false;
+        }
+        
+        // Валидация формы
+        function validateForm(event) {
+            // Проверка капчи
+            if (!captchaVerified) {
+                event.preventDefault();
+                alert('Пожалуйста, пройдите проверку капчи');
+                return false;
+            }
+            
+            // Проверка телефона (если заполнен)
+            const phoneInput = document.querySelector('input[name="phone"]');
+            const phoneValue = phoneInput.value.replace(/\D/g, '');
+            
+            // Если введено больше чем просто +7, проверяем полноту
+            if (phoneInput.value.length > 3 && phoneValue.length !== 11) {
+                event.preventDefault();
+                alert('Пожалуйста, введите полный номер телефона');
+                return false;
+            }
+            
+            // Проверка PDF валидации
+            const fileInput = document.querySelector('input[type="file"]');
+            const file = fileInput?.files[0];
+            
+            if (file && (file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf'))) {
+                if (pdfValidationPassed === false) {
+                    event.preventDefault();
+                    alert('⚠️ Пожалуйста, исправьте проблемы с макетом или примите ответственность за возможные проблемы при печати.');
+                    return false;
+                }
+            }
+            
+            return true;
+        }
+        
+        function showSuccess() {
+            document.getElementById('successModal').classList.remove('hidden');
+            setTimeout(function() {
+                document.getElementById('successModal').classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }, 3000);
+        }
+        
+        // Закрытие по клику вне модалки
+        window.onclick = function(event) {
+            const modal = document.getElementById('modalForm');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+        
+        // Проверка успешной отправки
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('success') === '1') {
+                showSuccess();
+                // Убираем ?success=1 из URL
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+
+            // Открываем модальное окно если параметр openModal=true
+            if (urlParams.get('openModal') === 'true') {
+                openModal();
+                // Убираем ?openModal=true из URL
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+
+            // Обновляем статус при загрузке страницы
+            updateWorkingStatus();
+
+            // Обновляем статус каждую минуту
+            setInterval(updateWorkingStatus, 60000);
+        }
+    </script>
+    
+    <!-- PDF.js library for font validation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        // Настройка PDF.js
+        if (typeof pdfjsLib !== 'undefined') {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        }
+    </script>
+</head>
+<body class="bg-[#0a0a0b] text-white overflow-x-hidden">
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0b]/80 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <img src="https://i.imgur.com/DQeVtYp.png" alt="One Moment" class="h-10 w-auto">
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-sm text-gray-400">
+                <a href="tel:+79150842911" class="hover:text-white transition-colors">+7 915 084 29 11</a>
+                <a href="#services" class="hover:text-white transition-colors">Услуги</a>
+                <a href="#about" class="hover:text-white transition-colors">О нас</a>
+                <a href="#pricing" class="hover:text-white transition-colors">Цены</a>
+                <a href="#contacts" class="hover:text-white transition-colors">Контакты</a>
+            </div>
+            <a href="https://t.me/OneMomentDolgoprudny" target="_blank" class="px-5 py-2.5 bg-white text-black rounded-full text-sm font-semibold hover:bg-violet-400 hover:text-white transition-all">
+                Написать
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient relative flex items-center justify-center py-16 pt-20">
+        <!-- Decorative elements -->
+        <div class="absolute top-32 left-10 w-72 h-72 bg-violet-500/20 rounded-full blur-[100px]"></div>
+        <div class="absolute bottom-32 right-10 w-96 h-96 bg-pink-500/20 rounded-full blur-[120px]"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 text-center relative z-10">
+            <!-- Badge -->
+            <div id="workingStatusBadge" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8">
+                <span id="workingStatusDot" class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                <span id="workingStatusText" class="text-sm text-gray-400">Работаем прямо сейчас</span>
+            </div>
+            
+            <!-- Main heading -->
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-black leading-tight mb-4">
+                <span class="text-white">Дорого,</span><br>
+                <span class="gradient-text">но быстро.</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-8 leading-relaxed">
+                Типография, где ваш заказ готов <span class="text-white font-semibold">за один момент</span>.
+                Печатаем то, что другие не успевают.
+            </p>
+            
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-10">
+                <button onclick="openModal()" class="group px-8 py-4 bg-gradient-to-r from-violet-600 to-pink-600 rounded-full font-semibold text-lg hover:shadow-lg hover:shadow-violet-500/25 transition-all flex items-center gap-2">
+                    Оставить заявку
+                    <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                    </svg>
+                </button>
+                <a href="#services" class="px-8 py-4 border border-white/20 rounded-full font-semibold text-lg hover:bg-white/5 transition-all">
+                    Смотреть услуги
+                </a>
+            </div>
+            
+            <!-- Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto mb-12">
+                <div class="text-center">
+                    <div class="text-4xl md:text-5xl font-bold gradient-text mb-2">15</div>
+                    <div class="text-gray-500 text-sm">минут на экспресс-заказ</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl md:text-5xl font-bold gradient-text mb-2">Пн-Пт</div>
+                    <div class="text-gray-500 text-sm">10:00 – 18:30</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl md:text-5xl font-bold gradient-text mb-2">1000+</div>
+                    <div class="text-gray-500 text-sm">довольных клиентов</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl md:text-5xl font-bold gradient-text mb-2">4.9★</div>
+                    <div class="text-gray-500 text-sm">рейтинг на Яндекс Картах (99 оценок)</div>
+                </div>
+            </div>
+
+            <!-- Calculator CTA Banner -->
+            <div class="mt-12 mb-8">
+                <a href="calculate.html" class="block group">
+                    <div style="padding: 2rem; border-radius: 1.5rem; background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(244, 114, 182, 0.15)); border: 2px solid rgba(139, 92, 246, 0.4); transition: all 0.3s;">
+                        <div style="text-align: center;">
+                            <div style="display: inline-block; padding: 0.4rem 1.2rem; border-radius: 50px; background: rgba(139, 92, 246, 0.2); margin-bottom: 1rem;">
+                                <span style="color: rgb(167, 139, 250); font-weight: 600; font-size: 0.875rem;">📱 Онлайн-калькулятор</span>
+                            </div>
+                            <h3 style="font-size: 2rem; font-weight: 800; margin-bottom: 0.75rem; background: linear-gradient(135deg, #fff 0%, #a78bfa 50%, #f472b6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Рассчитайте стоимость печати</h3>
+                            <p style="color: rgb(156, 163, 175); font-size: 1rem; margin-bottom: 1.5rem;">Узнайте точную цену за несколько секунд</p>
+                            <div style="display: inline-block; padding: 0.75rem 2rem; background: linear-gradient(135deg, rgb(124, 58, 237), rgb(236, 72, 153)); border-radius: 50px; font-weight: 700; font-size: 1rem; color: white;">
+                                Открыть калькулятор →
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Logo with Glow - Smaller -->
+            <div class="flex justify-center mt-8">
+                <img src="logo.png" alt="One Moment Logo" class="w-full max-w-lg h-auto" style="filter: drop-shadow(0 0 30px rgba(167, 139, 250, 0.5)) drop-shadow(0 0 60px rgba(167, 139, 250, 0.2));">
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="py-8 bg-gradient-to-r from-violet-600/20 via-pink-600/20 to-violet-600/20 border-y border-white/5 overflow-hidden">
+        <div class="marquee whitespace-nowrap">
+            <span class="inline-block text-2xl md:text-3xl font-bold text-white/20 mx-8">ВИЗИТКИ</span>
+            <span class="inline-block text-2xl md:text-3xl font-bold text-white/20 mx-8">•</span>
+            <span class="inline-block text-2xl md:text-3xl font-bold text-white/20 mx-8">БАННЕРЫ</span>
+            <span class="inline-block text-2xl md:text-3xl font-bold text-white/20 mx-8">•</span>
+            <span class="inline-block text-2xl md:text-3xl font-bold text-white/20 mx-8">ЛИСТОВКИ</span>
+            <span class="inline-block text-2xl md:text-3xl font-bold text-white/20 mx-8">•</span>
+            <span class="inline-block text-2xl md:text-3xl font-bold text-white/20 mx-8">СТИКЕРЫ</span>
+            <span class="inline-block text-2xl md:text-3xl font-bold text-white/20 mx-8">•</span>
+            <span class="inline-block text-2xl md:text-3xl font-bold text-white/20 mx-8">ПОСТЕРЫ</span>
+            <span class="inline-block text-2xl md:text-3xl font-bold text-white/20 mx-8">•</span>
+            <span class="inline-block text-2xl md:text-3xl font-bold text-white/20 mx-8">КАТАЛОГИ</span>
+            <span class="inline-block text-2xl md:text-3xl font-bold text-white/20 mx-8">•</span>
+            <span class="inline-block text-2xl md:text-3xl font-bold text-white/20 mx-8">ВИЗИТКИ</span>
+            <span class="inline-block text-2xl md:text-3xl font-bold text-white/20 mx-8">•</span>
+            <span class="inline-block text-2xl md:text-3xl font-bold text-white/20 mx-8">БАННЕРЫ</span>
+            <span class="inline-block text-2xl md:text-3xl font-bold text-white/20 mx-8">•</span>
+            <span class="inline-block text-2xl md:text-3xl font-bold text-white/20 mx-8">ЛИСТОВКИ</span>
+            <span class="inline-block text-2xl md:text-3xl font-bold text-white/20 mx-8">•</span>
+            <span class="inline-block text-2xl md:text-3xl font-bold text-white/20 mx-8">СТИКЕРЫ</span>
+            <span class="inline-block text-2xl md:text-3xl font-bold text-white/20 mx-8">•</span>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section id="services" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+                <div>
+                    <span class="text-violet-400 text-sm font-semibold tracking-wider uppercase mb-4 block">Услуги</span>
+                    <h2 class="text-4xl md:text-5xl font-bold">Что мы печатаем</h2>
+                </div>
+                <p class="text-gray-400 max-w-md">От визитки до баннера — всё будет готово раньше, чем вы допьёте кофе</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service Card 1 -->
+                <div class="card-hover p-8 rounded-3xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 group">
+                    <div class="w-14 h-14 rounded-2xl bg-violet-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Визитки</h3>
+                    <p class="text-gray-400 mb-4">Премиум-бумага, тиснение, УФ-лак. 100 штук за 30 минут.</p>
+                    <span class="text-violet-400 text-sm font-semibold">от 990 ₽ →</span>
+                </div>
+                
+                <!-- Service Card 2 -->
+                <div class="card-hover p-8 rounded-3xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 group">
+                    <div class="w-14 h-14 rounded-2xl bg-pink-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Постеры и плакаты</h3>
+                    <p class="text-gray-400 mb-4">Любой формат до A0. Матовая и глянцевая ламинация.</p>
+                    <span class="text-pink-400 text-sm font-semibold">от 290 ₽ →</span>
+                </div>
+                
+                <!-- Service Card 3 -->
+                <div class="card-hover p-8 rounded-3xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 group">
+                    <div class="w-14 h-14 rounded-2xl bg-blue-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Буклеты и каталоги</h3>
+                    <p class="text-gray-400 mb-4">Скрепка, пружина, термоклей. Тираж от 1 экземпляра.</p>
+                    <span class="text-blue-400 text-sm font-semibold">от 150 ₽ →</span>
+                </div>
+                
+                <!-- Service Card 4 -->
+                <div class="card-hover p-8 rounded-3xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 group">
+                    <div class="w-14 h-14 rounded-2xl bg-green-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Стикеры и наклейки</h3>
+                    <p class="text-gray-400 mb-4">Высечка любой формы. Виниловые, бумажные, голографические.</p>
+                    <span class="text-green-400 text-sm font-semibold">от 490 ₽ →</span>
+                </div>
+                
+                <!-- Service Card 5 -->
+                <div class="card-hover p-8 rounded-3xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 group">
+                    <div class="w-14 h-14 rounded-2xl bg-orange-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Баннеры и вывески</h3>
+                    <p class="text-gray-400 mb-4">Широкоформатная печать. Баннерная ткань, пластик, плёнка.</p>
+                    <span class="text-orange-400 text-sm font-semibold">от 890 ₽/м² →</span>
+                </div>
+                
+                <!-- Service Card 6 -->
+                <div class="card-hover p-8 rounded-3xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 group">
+                    <div class="w-14 h-14 rounded-2xl bg-cyan-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <svg class="w-7 h-7 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Срочная печать</h3>
+                    <p class="text-gray-400 mb-4">Нужно вчера? Сделаем через 15 минут. Доплата всего +100%.</p>
+                    <span class="text-cyan-400 text-sm font-semibold">экспресс →</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-violet-600/5 via-transparent to-transparent"></div>
+        <div class="max-w-7xl mx-auto px-6 relative">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="text-violet-400 text-sm font-semibold tracking-wider uppercase mb-4 block">Почему мы</span>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                        Время — деньги.<br>
+                        <span class="gradient-text">Мы экономим оба.</span>
+                    </h2>
+                    <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                        Пока другие типографии ставят вас в очередь на неделю, мы уже печатаем. 
+                        Да, мы стоим дороже. Но когда горят дедлайны — вы знаете, куда звонить.
+                    </p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-violet-500/20 flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Молниеносная скорость</h4>
+                                <p class="text-gray-400">15 минут на экспресс-заказ. Срочные заказы – в тот же день.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-pink-500/20 flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Премиум качество</h4>
+                                <p class="text-gray-400">Японское оборудование и немецкие расходники. Без компромиссов.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Человеческий подход</h4>
+                                <p class="text-gray-400">Не скрипты, а живые люди. Поможем с макетом, подскажем материал.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="aspect-square rounded-3xl bg-gradient-to-br from-violet-600/20 to-pink-600/20 border border-white/10 p-8 flex items-center justify-center floating">
+                        <div class="text-center">
+                            <div class="text-8xl md:text-9xl font-black gradient-text mb-4">15</div>
+                            <div class="text-2xl text-gray-400">минут</div>
+                            <div class="text-lg text-gray-500">на экспресс-заказ</div>
+                        </div>
+                    </div>
+                    <!-- Decorative elements -->
+                    <div class="absolute -top-4 -right-4 w-24 h-24 bg-violet-500/30 rounded-full blur-2xl"></div>
+                    <div class="absolute -bottom-4 -left-4 w-32 h-32 bg-pink-500/30 rounded-full blur-2xl"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-32">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-violet-400 text-sm font-semibold tracking-wider uppercase mb-4 block">Тарифы</span>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Прозрачные цены</h2>
+                <p class="text-gray-400 max-w-xl mx-auto">Да, мы дороже. Но вы платите за скорость и качество, а не за ожидание в очереди.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <!-- Standard -->
+                <div class="card-hover p-8 rounded-3xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10">
+                    <div class="text-gray-400 text-sm font-semibold mb-2">Стандарт</div>
+                    <div class="text-4xl font-bold mb-1">×1</div>
+                    <div class="text-gray-500 text-sm mb-6">базовая цена</div>
+                    <div class="h-px bg-white/10 mb-6"></div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3 text-gray-400">
+                            <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            Готовность 1-2 дня
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-400">
+                            <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            Все виды печати
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-400">
+                            <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            Проверка макета
+                        </li>
+                    </ul>
+                    <button onclick="openModalWithTariff('standard')" class="block w-full py-3 text-center border border-white/20 rounded-full hover:bg-white/5 transition-all">
+                        Заказать
+                    </button>
+                </div>
+
+                <!-- Express -->
+                <div class="card-hover p-8 rounded-3xl bg-gradient-to-br from-violet-600/20 to-pink-600/20 border border-violet-500/30 relative">
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-gradient-to-r from-violet-600 to-pink-600 rounded-full text-xs font-bold">
+                        ПОПУЛЯРНЫЙ
+                    </div>
+                    <div class="text-violet-400 text-sm font-semibold mb-2">Срочный заказ</div>
+                    <div class="text-4xl font-bold mb-1">×1.5</div>
+                    <div class="text-gray-500 text-sm mb-6">от базовой цены</div>
+                    <div class="h-px bg-white/10 mb-6"></div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3 text-gray-300">
+                            <svg class="w-5 h-5 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            Готовность 2-4 часа
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300">
+                            <svg class="w-5 h-5 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            Приоритетная очередь
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-300">
+                            <svg class="w-5 h-5 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            Помощь с дизайном
+                        </li>
+                    </ul>
+                    <button onclick="openModalWithTariff('urgent')" class="block w-full py-3 text-center bg-gradient-to-r from-violet-600 to-pink-600 rounded-full font-semibold hover:shadow-lg hover:shadow-violet-500/25 transition-all">
+                        Заказать
+                    </button>
+                </div>
+                
+                <!-- Urgent -->
+                <div class="card-hover p-8 rounded-3xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10">
+                    <div class="text-pink-400 text-sm font-semibold mb-2">Молния</div>
+                    <div class="text-4xl font-bold mb-1">×2</div>
+                    <div class="text-gray-500 text-sm mb-6">от базовой цены</div>
+                    <div class="h-px bg-white/10 mb-6"></div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3 text-gray-400">
+                            <svg class="w-5 h-5 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            Готовность 15-60 мин
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-400">
+                            <svg class="w-5 h-5 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            Печатаем сразу
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-400">
+                            <svg class="w-5 h-5 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                            Личный менеджер
+                        </li>
+                    </ul>
+                    <button onclick="openModalWithTariff('lightning')" class="block w-full py-3 text-center border border-white/20 rounded-full hover:bg-white/5 transition-all">
+                        Заказать
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-violet-400 text-sm font-semibold tracking-wider uppercase mb-4 block">Отзывы</span>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Что говорят клиенты</h2>
+                <div class="flex items-center justify-center gap-2 mb-4">
+                    <span class="text-5xl font-bold gradient-text">4.9</span>
+                    <div class="flex text-yellow-400 text-2xl">★★★★★</div>
+                </div>
+                <a href="https://yandex.ru/maps/org/one_moment/1300689660/reviews/" target="_blank" class="text-violet-400 hover:underline">99 оценок на Яндекс Картах →</a>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Review 1 -->
+                <a href="https://yandex.ru/maps/org/one_moment/1300689660/reviews/" target="_blank" class="block p-6 rounded-2xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 hover:border-violet-500/30 transition-all cursor-pointer">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-pink-400 to-violet-400 flex items-center justify-center shrink-0">
+                            <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-white">Юлия С.</div>
+                            <div class="text-xs text-gray-500">Знаток города 6 уровня</div>
+                        </div>
+                    </div>
+                    <div class="flex text-yellow-400 mb-3">★★★★★</div>
+                    <p class="text-gray-300 text-sm leading-relaxed">"Моё любимое место где мне всегда помогают оперативно сделать наклейки, вежливый и добрый персонал. Приятные цены. Сложностей с макетом никогда не было. Рекомендую это место"</p>
+                </a>
+                
+                <!-- Review 2 -->
+                <a href="https://yandex.ru/maps/org/one_moment/1300689660/reviews/" target="_blank" class="block p-6 rounded-2xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 hover:border-violet-500/30 transition-all cursor-pointer">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-cyan-400 flex items-center justify-center shrink-0">
+                            <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-white">Пользователь Т.</div>
+                            <div class="text-xs text-gray-500">Знаток города 6 уровня</div>
+                        </div>
+                    </div>
+                    <div class="flex text-yellow-400 mb-3">★★★★★</div>
+                    <p class="text-gray-300 text-sm leading-relaxed">"Отличная типография! Делал здесь много заказов, всегда все в срок, качество согласно договоренностям. Сотрудники отзывчивые, всегда помогают советом и идут навстречу. Однозначно рекомендую!"</p>
+                </a>
+                
+                <!-- Review 3 -->
+                <a href="https://yandex.ru/maps/org/one_moment/1300689660/reviews/" target="_blank" class="block p-6 rounded-2xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 hover:border-violet-500/30 transition-all cursor-pointer">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-400 to-purple-400 flex items-center justify-center shrink-0">
+                            <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-white">Garik Carpenter</div>
+                            <div class="text-xs text-gray-500">Знаток города 5 уровня</div>
+                        </div>
+                    </div>
+                    <div class="flex text-yellow-400 mb-3">★★★★★</div>
+                    <p class="text-gray-300 text-sm leading-relaxed">"Тот случай, когда слово и дело на высоте! Ребята, спасибо за советы, помощь подсказки и реализацию заказа! С вами работать чётко! Будем обращаться и советовать вас другим!"</p>
+                </a>
+                
+                <!-- Review 4 -->
+                <a href="https://yandex.ru/maps/org/one_moment/1300689660/reviews/" target="_blank" class="block p-6 rounded-2xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 hover:border-violet-500/30 transition-all cursor-pointer">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-rose-400 to-pink-400 flex items-center justify-center shrink-0">
+                            <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-white">Ольга С.</div>
+                            <div class="text-xs text-gray-500">Знаток города 2 уровня</div>
+                        </div>
+                    </div>
+                    <div class="flex text-yellow-400 mb-3">★★★★★</div>
+                    <p class="text-gray-300 text-sm leading-relaxed">"Клиентоориентированность на 1000 из 100. Всегда подскажут и помогут в редактировании текста. Огромный выбор бумаги для печати. Хочется отдельно отметить вежливость в общении с клиентом."</p>
+                </a>
+                
+                <!-- Review 5 -->
+                <a href="https://yandex.ru/maps/org/one_moment/1300689660/reviews/" target="_blank" class="block p-6 rounded-2xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 hover:border-violet-500/30 transition-all cursor-pointer">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-400 to-teal-400 flex items-center justify-center shrink-0">
+                            <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-white">Ё-Квиз</div>
+                            <div class="text-xs text-gray-500">Знаток города 2 уровня</div>
+                        </div>
+                    </div>
+                    <div class="flex text-yellow-400 mb-3">★★★★★</div>
+                    <p class="text-gray-300 text-sm leading-relaxed">"Оперативно, адекватные цены, внимательные специалисты. Часто заказываем - все в срок и качественно. Согласуем удаленно, приезжаем уже за готовым заказом."</p>
+                </a>
+                
+                <!-- Review 6 -->
+                <a href="https://yandex.ru/maps/org/one_moment/1300689660/reviews/" target="_blank" class="block p-6 rounded-2xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10 hover:border-violet-500/30 transition-all cursor-pointer">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-amber-400 to-orange-400 flex items-center justify-center shrink-0">
+                            <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-semibold text-white">Алена Р.</div>
+                            <div class="text-xs text-gray-500">Знаток города 4 уровня</div>
+                        </div>
+                    </div>
+                    <div class="flex text-yellow-400 mb-3">★★★★★</div>
+                    <p class="text-gray-300 text-sm leading-relaxed">"Данную студию печати посоветовал молодой человек, и эта лучшая печать из всех с кем довелось работать. Клиентоориентированность 5/5, цены 5/5, скорость выполнения 5/5. Рекомендую!"</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacts Section -->
+    <section id="contacts" class="py-32 relative">
+        <div class="absolute inset-0 bg-gradient-to-t from-violet-600/10 via-transparent to-transparent"></div>
+        <div class="max-w-7xl mx-auto px-6 relative">
+            <div class="text-center mb-16">
+                <span class="text-violet-400 text-sm font-semibold tracking-wider uppercase mb-4 block">Контакты</span>
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Найти нас легко</h2>
+                <p class="text-gray-400 max-w-xl mx-auto">Мы в Долгопрудном. Приезжайте или пишите — ответим за один момент.</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Map -->
+                <div class="rounded-3xl overflow-hidden border border-white/10 h-96 lg:h-auto">
+                    <iframe 
+                        src="https://yandex.ru/map-widget/v1/?ll=37.488838%2C55.937367&z=16&mode=search&oid=1300689660&ol=biz" 
+                        width="100%" 
+                        height="100%" 
+                        frameborder="0" 
+                        style="min-height: 400px;"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                
+                <!-- Contact Info -->
+                <div class="grid gap-6">
+                    <!-- Address Card -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-violet-500/20 flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Адрес</h4>
+                                <p class="text-gray-400">г. Долгопрудный, Лихачёвское шоссе, д. 1 корп. 4</p>
+                                <a href="https://yandex.ru/maps/org/one_moment/1300689660/?ll=37.488838%2C55.937367&z=14" target="_blank" class="text-violet-400 text-sm hover:underline mt-2 inline-block">Открыть на карте →</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Telegram Card -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6 text-blue-400" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold mb-1">Telegram</h4>
+                                <a href="https://t.me/OneMomentDolgoprudny" target="_blank" class="text-blue-400 hover:underline">@OneMomentDolgoprudny</a>
+                                <p class="text-gray-500 text-sm mt-1">Отвечаем за 5 минут</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Phone Card -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-green-500/20 flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold mb-1">Телефон</h4>
+                                <a href="tel:+79150842911" class="text-green-400 hover:underline text-lg">+7 915 084 29 11</a>
+                                <p class="text-gray-500 text-sm mt-1">Звоните в рабочее время</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Email Card -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-pink-500/20 flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold mb-1">Email</h4>
+                                <a href="/cdn-cgi/l/email-protection#365e535a5a59765958535b595b53584218594451" class="text-pink-400 hover:underline block"><span class="__cf_email__" data-cfemail="6008050c0c0f200f0e050d0f0d050e144e0f1207">[email&#160;protected]</span></a>
+                                <a href="/cdn-cgi/l/email-protection#ffc8cfc6cfc7cfccbf93968c8bd18d8a" class="text-pink-400 hover:underline block text-sm"><span class="__cf_email__" data-cfemail="5067606960686063103c3923247e2225">[email&#160;protected]</span></a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- QR Code Card -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-violet-600/10 to-pink-600/10 border border-violet-500/20">
+                        <div class="flex items-center gap-6">
+                            <div class="w-32 h-32 bg-white rounded-2xl p-2 shrink-0">
+                                <!-- QR Code for Telegram -->
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://t.me/OneMomentDolgoprudny&bgcolor=ffffff&color=000000&margin=0" alt="QR Code Telegram" class="w-full h-full">
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg mb-2">Наведите камеру</h4>
+                                <p class="text-gray-400">Отсканируйте QR-код, чтобы написать нам в Telegram прямо сейчас</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Working Hours -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-white/5 to-white/0 border border-white/10">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-green-500/20 flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Режим работы</h4>
+                                <p class="text-gray-400">Пн-Пт: 10:00 — 18:30</p>
+                                <p class="text-gray-400">Сб-Вс: Выходной</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-2">
+                    <img src="https://i.imgur.com/DQeVtYp.png" alt="One Moment" class="h-10 w-auto">
+                </div>
+                
+                <div class="text-gray-500 text-sm">
+                    © 2024 One Moment.
+                </div>
+                
+                <a href="https://t.me/OneMomentDolgoprudny" target="_blank" class="flex items-center gap-2 text-gray-400 hover:text-white transition-colors">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
+                    </svg>
+                    Telegram
+                </a>
+            </div>
+        </div>
+    </footer>
+
+<!-- Success Modal -->
+    <div id="successModal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-[110] flex items-center justify-center p-4">
+        <div class="bg-gradient-to-br from-green-500/20 to-emerald-500/20 border-2 border-green-500/50 rounded-3xl p-8 max-w-md w-full text-center">
+            <div class="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            <h3 class="text-3xl font-bold mb-3">Заявка отправлена!</h3>
+            <p class="text-xl text-gray-300">Свяжемся с вами в течение 5 минут</p>
+        </div>
+    </div>
+
+    <!-- Modal Form -->
+    <div id="modalForm" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
+        <div class="bg-[#1a1a1b] border border-white/10 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto relative">
+            <!-- Close Button -->
+            <button onclick="closeModal()" class="absolute top-6 right-6 text-gray-400 hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+            
+            <!-- Form Content -->
+            <div class="p-8">
+                <h3 class="text-3xl font-bold mb-2 gradient-text">Оставить заявку</h3>
+                <p class="text-gray-400 mb-8">Заполните форму, и мы свяжемся с вами в течение 5 минут</p>
+
+                <form action="send_telegram.php" method="POST" enctype="multipart/form-data" class="space-y-6">
+                    <!-- Выбор тарифа -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-3">Как быстро вам нужно? <span class="text-red-400">*</span></label>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <!-- Стандарт -->
+                            <label class="relative cursor-pointer">
+                                <input type="radio" name="tariff" value="standard" required class="peer sr-only">
+                                <div class="p-4 rounded-xl bg-white/5 border-2 border-white/10 peer-checked:border-violet-500 peer-checked:bg-violet-500/10 hover:border-white/20 transition-all">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <div class="w-8 h-8 rounded-lg bg-gray-500/20 flex items-center justify-center shrink-0">
+                                            <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <div class="font-semibold text-white">Стандарт</div>
+                                            <div class="text-xs text-gray-400">×1 от базовой цены</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-xs text-gray-500">Готовность 1-2 дня</div>
+                                </div>
+                            </label>
+
+                            <!-- Срочный -->
+                            <label class="relative cursor-pointer">
+                                <input type="radio" name="tariff" value="urgent" required class="peer sr-only">
+                                <div class="p-4 rounded-xl bg-white/5 border-2 border-white/10 peer-checked:border-violet-500 peer-checked:bg-violet-500/10 hover:border-white/20 transition-all">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <div class="w-8 h-8 rounded-lg bg-violet-500/20 flex items-center justify-center shrink-0">
+                                            <svg class="w-5 h-5 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <div class="font-semibold text-white">Срочный</div>
+                                            <div class="text-xs text-gray-400">×1.5 от базовой цены</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-xs text-gray-500">Готовность 2-4 часа</div>
+                                </div>
+                            </label>
+
+                            <!-- Молния -->
+                            <label class="relative cursor-pointer">
+                                <input type="radio" name="tariff" value="lightning" required class="peer sr-only">
+                                <div class="p-4 rounded-xl bg-white/5 border-2 border-white/10 peer-checked:border-pink-500 peer-checked:bg-pink-500/10 hover:border-white/20 transition-all">
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <div class="w-8 h-8 rounded-lg bg-pink-500/20 flex items-center justify-center shrink-0">
+                                            <svg class="w-5 h-5 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <div class="font-semibold text-white">Молния</div>
+                                            <div class="text-xs text-gray-400">×2 от базовой цены</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-xs text-gray-500">Готовность 15-60 мин</div>
+                                </div>
+                            </label>
+                        </div>
+                        <p class="text-xs text-violet-400 mt-3 flex items-start gap-2">
+                            <svg class="w-4 h-4 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span>Изменили тариф? Вернитесь в <a href="calculate.html" class="underline hover:text-violet-300">калькулятор</a> для пересчёта итоговой стоимости</span>
+                        </p>
+                    </div>
+
+                    <!-- Имя -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Ваше имя <span class="text-red-400">*</span></label>
+                        <input type="text" name="name" required class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:border-violet-500 focus:outline-none transition-colors">
+                    </div>
+                    
+                    <!-- Телефон -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Телефон для связи</label>
+                        <input type="tel" name="phone" value="+7 " placeholder="+7 (___) ___-__-__" oninput="phoneMask(this)" onkeydown="preventDelete(event)" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:border-violet-500 focus:outline-none transition-colors">
+                        <p class="text-xs text-gray-500 mt-2">Мы не будем докучать вам спам-звонками. Но если хотите, можете не указывать.</p>
+                    </div>
+                    
+                    <!-- Telegram или Email -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Telegram или Email <span class="text-red-400">*</span></label>
+                        <input type="text" name="contact" required placeholder="@username или email@example.com" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:border-violet-500 focus:outline-none transition-colors">
+                    </div>
+                    
+                    <!-- Загрузка файла -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Загрузить макет</label>
+                        <input type="file" name="file" accept=".pdf,.ai,.psd,.jpg,.jpeg,.png,.zip,.rar" onchange="validateFileSize(this)" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:border-violet-500 focus:outline-none transition-colors file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-violet-600 file:text-white hover:file:bg-violet-700">
+                        <p class="text-xs text-gray-500 mt-2">Поддерживаются: PDF, AI, PSD, JPG, PNG, ZIP, RAR (макс. 50 МБ). Файл размером более 50 МБ присылайте напрямую в наш <a href="https://t.me/OneMomentDolgoprudny" target="_blank" class="text-violet-400 hover:text-violet-300 underline">Telegram @OneMomentDolgoprudny</a> или ссылкой на облако</p>
+                    </div>
+                    
+                    <!-- Описание -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Описание вашей задачи <span class="text-red-400">*</span></label>
+                        <textarea id="descriptionField" name="description" required rows="4" placeholder="Расскажите, что нужно напечатать..." class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:border-violet-500 focus:outline-none transition-colors resize-none"></textarea>
+                    </div>
+                    
+                    <!-- Капча -->
+                    <div>
+                        <label class="block text-sm font-semibold mb-2">Проверка безопасности <span class="text-red-400">*</span></label>
+                        <div id="captcha" class="w-full"></div>
+                    </div>
+                    
+                    <!-- Buttons -->
+                    <div class="flex gap-4">
+                        <button type="submit" onclick="return validateForm(event)" class="flex-1 px-8 py-4 bg-gradient-to-r from-violet-600 to-pink-600 rounded-full font-semibold hover:shadow-lg hover:shadow-violet-500/25 transition-all">
+                            Отправить заявку
+                        </button>
+                        <button type="button" onclick="closeModal()" class="px-8 py-4 border border-white/20 rounded-full font-semibold hover:bg-white/5 transition-all">
+                            Отмена
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Calculator Button -->
+    <a href="calculate.html" class="fixed bottom-6 right-6 z-50 group">
+        <div class="px-6 py-4 bg-gradient-to-r from-violet-600 to-pink-600 rounded-full font-semibold shadow-lg hover:shadow-violet-500/50 transition-all flex items-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+            </svg>
+            <span class="hidden sm:inline">Калькулятор</span>
+        </div>
+    </a>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+</body>
+</html>
